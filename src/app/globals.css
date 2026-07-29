@@ -211,6 +211,12 @@ svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width:
 .feedback-route p { margin: 7px 0 0; color: #3f4b2b; font-size: 11px; line-height: 1.65; }
 .tally-embed-shell { min-width: 0; padding: 52px max(4vw,44px) 58px; background: var(--white); }
 .tally-embed-shell iframe { display: block; width: 100%; min-height: 900px; border: 0; }
+.another-review { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 18px; padding: 18px; border: 1px solid var(--ink); background: var(--sky); }
+.another-review b,.another-review span { display: block; }
+.another-review b { font-size: 14px; }
+.another-review span { margin-top: 5px; color: #34475b; font-size: 11px; }
+.another-review button { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px; padding: 11px 13px; color: var(--white); border: 1px solid var(--ink); background: var(--blue); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; font-weight: 700; }
+.another-review button:hover { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
 
 .source-summary { max-width: 1540px; margin: 0 auto 18px; display: grid; grid-template-columns: repeat(3,1fr); border: 1px solid var(--ink); background: var(--white); }
 .source-summary > div { padding: 18px 20px; border-right: 1px solid var(--ink); }
@@ -359,6 +365,8 @@ footer p { margin: 0; color: var(--muted); font-size: 11px; }
   .feedback-intro { padding: 52px 20px; }
   .feedback-intro h2 { font-size: 48px; }
   .tally-embed-shell { padding: 32px 10px 46px; }
+  .another-review { align-items: stretch; flex-direction: column; }
+  .another-review button { justify-content: center; }
   .drawer { padding: 30px 19px 60px; }
   .drawer h2 { font-size: 29px; }
   .fact-row { grid-template-columns: 1fr; gap: 5px; }

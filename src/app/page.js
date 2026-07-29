@@ -446,6 +446,9 @@ function DetailDrawer({ course, onClose }) {
 }
 
 function CommunityFeedback() {
+  const [submitted, setSubmitted] = useState(false);
+  const [formVersion, setFormVersion] = useState(0);
+
   useEffect(() => {
     const loadEmbeds = () => window.Tally?.loadEmbeds?.();
     const existing = document.querySelector('script[src="https://tally.so/widgets/embed.js"]');
@@ -464,6 +467,29 @@ function CommunityFeedback() {
     };
   }, []);
 
+  useEffect(() => {
+    function handleTallyMessage(event) {
+      if (event.origin !== "https://tally.so" || typeof event.data !== "string") return;
+      if (event.data.includes("Tally.FormSubmitted")) setSubmitted(true);
+    }
+    window.addEventListener("message", handleTallyMessage);
+    return () => window.removeEventListener("message", handleTallyMessage);
+  }, []);
+
+  useEffect(() => {
+    if (formVersion === 0) return undefined;
+    const timer = window.setTimeout(() => window.Tally?.loadEmbeds?.(), 0);
+    return () => window.clearTimeout(timer);
+  }, [formVersion]);
+
+  function startAnotherReview() {
+    setSubmitted(false);
+    setFormVersion((current) => current + 1);
+    window.requestAnimationFrame(() => {
+      document.querySelector(".tally-embed-shell")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   return (
     <section className="feedback-section" id="feedback">
       <div className="feedback-intro">
@@ -477,6 +503,7 @@ function CommunityFeedback() {
       </div>
       <div className="tally-embed-shell">
         <iframe
+          key={formVersion}
           data-tally-src="https://tally.so/embed/aQXZx2?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
           loading="lazy"
           width="100%"
@@ -486,6 +513,12 @@ function CommunityFeedback() {
           marginWidth="0"
           title="MSAIB Course Reviews"
         />
+        {submitted && (
+          <div className="another-review" role="status">
+            <div><b>这门课的评价已提交</b><span>如果你还修过其他课程，可以继续填写下一门。</span></div>
+            <button type="button" onClick={startAnotherReview}>继续评价另一门课程 <Icon name="arrow" /></button>
+          </div>
+        )}
       </div>
     </section>
   );
