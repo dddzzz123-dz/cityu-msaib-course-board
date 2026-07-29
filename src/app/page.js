@@ -285,7 +285,7 @@ function CourseCard({ course, selectedSections, onToggle, onOpen }) {
   );
 }
 
-function QuickCoursePicker({ courses, selectedSections, onToggleCourse, onToggleSection }) {
+function QuickCoursePicker({ courses, selectedSections, onToggleSection }) {
   const [expanded, setExpanded] = useState([]);
   const groups = ["AI Core", "Business Core", "Elective"];
 
@@ -299,7 +299,7 @@ function QuickCoursePicker({ courses, selectedSections, onToggleCourse, onToggle
     <aside className="quick-picker" aria-label="快速选课">
       <div className="quick-picker-head">
         <div><span>QUICK ADD</span><h3>快速选课</h3></div>
-        <p>先加入课程，需要换时间时再展开 Section。</p>
+        <p>展开课程，再选择要加入课表的 Section。</p>
       </div>
       <div className="quick-picker-scroll">
         {groups.map((group) => (
@@ -317,11 +317,8 @@ function QuickCoursePicker({ courses, selectedSections, onToggleCourse, onToggle
                       <span>{course.title}</span>
                       <small>{selectedMain ? `${selectedMain.section} · ${selectedMain.day ? DAY_NAMES[selectedMain.day] : "无固定时间"}` : `${course.credit} 学分`}</small>
                     </button>
-                    <button className="quick-add" onClick={() => onToggleCourse(course)}>
-                      {selected.length ? "移除" : "加入"}
-                    </button>
                     <button className="quick-expand" onClick={() => toggleExpanded(course.code)} aria-label={`${isExpanded ? "收起" : "展开"} ${course.code} 的时间`}>
-                      {isExpanded ? "−" : "+"}
+                      <span className={`quick-chevron ${isExpanded ? "expanded" : ""}`} aria-hidden="true" />
                     </button>
                   </div>
                   {isExpanded && (
@@ -333,6 +330,9 @@ function QuickCoursePicker({ courses, selectedSections, onToggleCourse, onToggle
                             <b>{section.section}</b>
                             <span>{section.day ? `${DAY_NAMES[section.day]} ${section.time}` : "无固定时间"}</span>
                             <small>{section.building || ""} {section.room || ""}</small>
+                            <span className="quick-section-action" aria-hidden="true">
+                              <Icon name={chosen ? "check" : "plus"} />
+                            </span>
                           </button>
                         );
                       })}
@@ -595,19 +595,6 @@ export default function Home() {
       : [...current.filter((crn) => !siblingCrns.has(crn)), section.crn]);
   }
 
-  function toggleCourse(course) {
-    const courseCrns = new Set(course.sections.map((section) => section.crn));
-    setSelected((current) => {
-      if (current.some((crn) => courseCrns.has(crn))) {
-        return current.filter((crn) => !courseCrns.has(crn));
-      }
-      const preferred = course.sections.find((section) => DEFAULT_AI_CORE.includes(section.crn))
-        || course.sections.find((section) => section.credit > 0)
-        || course.sections[0];
-      return preferred ? [...current, preferred.crn] : current;
-    });
-  }
-
   async function handleExport() {
     const success = await exportTimetableImage(selectedSections, selectedCredits);
     if (success) {
@@ -672,7 +659,6 @@ export default function Home() {
           <QuickCoursePicker
             courses={data.courses}
             selectedSections={selectedSections}
-            onToggleCourse={toggleCourse}
             onToggleSection={toggleSection}
           />
           <Timetable selectedSections={selectedSections} onRemove={(section) => setSelected((current) => current.filter((crn) => crn !== section.crn))} />
