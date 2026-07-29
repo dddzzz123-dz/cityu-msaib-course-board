@@ -177,9 +177,8 @@ svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width:
 .course-facts b { margin-bottom: 6px; color: var(--muted); font-size: 9px; text-transform: uppercase; }
 .course-facts span { display: -webkit-box; overflow: hidden; font-size: 11px; line-height: 1.45; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .card-review { padding: 15px 17px 13px; border-bottom: 1px solid var(--ink); background: #f2ffd4; }
-.card-review > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-review > div:first-child { display: flex; align-items: center; gap: 12px; }
 .card-review > div:first-child b { font-size: 12px; }
-.card-review > div:first-child span { flex: 0 0 auto; padding: 3px 5px; border: 1px solid #839d47; color: #42571b; font-size: 8px; }
 .card-review > p { margin: 10px 0 0; color: #2f3820; font-size: 11px; line-height: 1.65; }
 .card-originals { display: flex; align-items: center; gap: 6px; margin-top: 11px; padding-top: 10px; border-top: 1px dashed #99ad6c; }
 .card-originals > span { margin-right: 3px; color: #526332; font-size: 9px; }

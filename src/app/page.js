@@ -254,8 +254,8 @@ function CourseCard({ course, selectedSections, onToggle, onOpen }) {
         <div><b>工具 / 主题</b><span>{course.tools || "见课程详情"}</span></div>
       </div>
       <section className="card-review">
-        <div><b>小红书风评总结</b><span>{course.confidence || "公开资料有限"}</span></div>
-        <p>{course.publicReview || "暂未找到足够可靠的公开课程体验，欢迎在下方补充评价。"}</p>
+        <div><b>评价总结</b></div>
+        <p>{xhsCount > 0 ? course.publicReview : "暂未找到相关帖子。"}</p>
         {xhsCount > 0 && (
           <div className="card-originals">
             <span>相关原帖</span>
@@ -418,14 +418,13 @@ function DetailDrawer({ course, onClose }) {
           </div>
         </section>
         <section className="review-panel">
-          <div className="section-title"><h3>公开经验记录</h3><span>{course.confidence || "置信度未标注"}</span></div>
-          <p>{course.publicReview || "暂未找到足够可靠的公开课程体验。"}</p>
+          <div className="section-title"><h3>评价总结</h3></div>
+          <p>{course.studentSources?.length > 0 ? course.publicReview : "暂未找到相关帖子。"}</p>
           {course.studentSources?.map((source) => (
             <a className="source-record" href={source.url} target="_blank" rel="noreferrer" key={source.url}>
               <span>{source.title}</span><small>{source.author} · {source.date}</small><Icon name="arrow" />
             </a>
           ))}
-          {course.publicSource && <a className="text-link" href={course.publicSource} target="_blank" rel="noreferrer">查看其他公开资料</a>}
         </section>
         <section>
           <h3>Section 明细</h3>
