@@ -12,7 +12,7 @@ const EXTRA_SOURCES = [
   {
     type: "小红书",
     title: "CityU MSAIB Semester A 课程整理",
-    note: "我们根据 AIMS Master Class Schedule 整理的课程清单",
+    note: "我们根据 Master Class Schedule 整理的课程清单",
     url: "https://www.xiaohongshu.com/discovery/item/6a686170000000000101e05f",
   },
   {
@@ -32,6 +32,167 @@ function minutes(value) {
 function splitTime(value) {
   if (!value) return [null, null];
   return value.split(" - ").map(minutes);
+}
+
+function roundedRect(ctx, x, y, width, height, radius = 16) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + width, y, x + width, y + height, r);
+  ctx.arcTo(x + width, y + height, x, y + height, r);
+  ctx.arcTo(x, y + height, x, y, r);
+  ctx.arcTo(x, y, x + width, y, r);
+  ctx.closePath();
+}
+
+function shortenText(ctx, text, maxWidth) {
+  if (ctx.measureText(text).width <= maxWidth) return text;
+  let result = text;
+  while (result.length > 1 && ctx.measureText(`${result}…`).width > maxWidth) {
+    result = result.slice(0, -1);
+  }
+  return `${result}…`;
+}
+
+function exportTimetableImage(selectedSections, selectedCredits) {
+  const canvas = document.createElement("canvas");
+  const width = 1800;
+  const height = 1280;
+  const left = 150;
+  const right = 60;
+  const gridTop = 300;
+  const dayHeaderHeight = 74;
+  const gridBottom = 1120;
+  const startHour = 9;
+  const endHour = 22;
+  const dayWidth = (width - left - right) / DAYS.length;
+  const hourHeight = (gridBottom - gridTop - dayHeaderHeight) / (endHour - startHour);
+  const ctx = canvas.getContext("2d");
+  const colors = { ai: "#baf43c", business: "#b9ddff", elective: "#ffb69c" };
+  const ink = "#111111";
+
+  canvas.width = width;
+  canvas.height = height;
+  ctx.fillStyle = "#f7f7f4";
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.fillStyle = ink;
+  ctx.fillRect(0, 0, width, 180);
+  ctx.fillStyle = "#baf43c";
+  ctx.fillRect(width - 430, 0, 430, 180);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = '800 66px "Microsoft YaHei", sans-serif';
+  ctx.fillText("MSAIB 课程表", 60, 86);
+  ctx.font = '600 23px "Cascadia Mono", monospace';
+  ctx.fillStyle = "#b9ddff";
+  ctx.fillText("2026/27 SEMESTER A", 62, 132);
+  ctx.fillStyle = ink;
+  ctx.font = '800 48px "Cascadia Mono", monospace';
+  ctx.fillText(String(new Set(selectedSections.filter((item) => item.credit > 0).map((item) => item.code)).size), width - 380, 78);
+  ctx.font = '600 20px "Microsoft YaHei", sans-serif';
+  ctx.fillText(`门课程  ·  ${selectedCredits} 学分`, width - 380, 120);
+
+  ctx.fillStyle = ink;
+  ctx.font = '700 22px "Microsoft YaHei", sans-serif';
+  ctx.fillText("点击网页中的 Section 即可调整，下图按当前选择生成", 60, 235);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(left, gridTop, width - left - right, gridBottom - gridTop);
+  ctx.strokeStyle = ink;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(left, gridTop, width - left - right, gridBottom - gridTop);
+
+  DAYS.forEach((day, index) => {
+    const x = left + index * dayWidth;
+    ctx.fillStyle = index % 2 === 0 ? "#e6edff" : "#ffffff";
+    ctx.fillRect(x, gridTop, dayWidth, dayHeaderHeight);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, gridTop, dayWidth, dayHeaderHeight);
+    ctx.fillStyle = ink;
+    ctx.font = '800 24px "Microsoft YaHei", sans-serif';
+    ctx.fillText(DAY_NAMES[day], x + 18, gridTop + 32);
+    ctx.fillStyle = "#2457ff";
+    ctx.font = '700 16px "Cascadia Mono", monospace';
+    ctx.fillText(day, x + 18, gridTop + 57);
+  });
+
+  for (let hour = startHour; hour <= endHour; hour += 1) {
+    const y = gridTop + dayHeaderHeight + (hour - startHour) * hourHeight;
+    ctx.strokeStyle = hour === endHour ? ink : "#c9c9c2";
+    ctx.lineWidth = hour === endHour ? 2 : 1;
+    ctx.beginPath();
+    ctx.moveTo(left, y);
+    ctx.lineTo(width - right, y);
+    ctx.stroke();
+    ctx.fillStyle = "#555555";
+    ctx.font = '600 17px "Cascadia Mono", monospace';
+    ctx.textAlign = "right";
+    ctx.fillText(`${String(hour).padStart(2, "0")}:00`, left - 18, y + 6);
+  }
+  ctx.textAlign = "left";
+
+  DAYS.forEach((day, index) => {
+    const x = left + index * dayWidth;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x, gridTop);
+    ctx.lineTo(x, gridBottom);
+    ctx.stroke();
+  });
+
+  selectedSections.filter((item) => item.day && item.time).forEach((event) => {
+    const dayIndex = DAYS.indexOf(event.day);
+    const [start, end] = splitTime(event.time);
+    const x = left + dayIndex * dayWidth + 8;
+    const y = gridTop + dayHeaderHeight + ((start - startHour * 60) / 60) * hourHeight + 4;
+    const eventHeight = Math.max(64, ((end - start) / 60) * hourHeight - 8);
+    const eventWidth = dayWidth - 16;
+    ctx.fillStyle = colors[CATEGORY_CLASS[event.category]];
+    roundedRect(ctx, x, y, eventWidth, eventHeight, 12);
+    ctx.fill();
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x + 12, y + 8, eventWidth - 24, eventHeight - 16);
+    ctx.clip();
+    ctx.fillStyle = ink;
+    ctx.font = '800 24px "Cascadia Mono", monospace';
+    ctx.fillText(event.code, x + 16, y + 31);
+    ctx.font = '700 16px "Microsoft YaHei", sans-serif';
+    ctx.fillText(shortenText(ctx, `${event.section}  ${event.time}`, eventWidth - 30), x + 16, y + 57);
+    if (eventHeight > 82) {
+      ctx.font = '600 14px "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = "#3d3d3d";
+      ctx.fillText(shortenText(ctx, `${event.building || ""} ${event.room || ""}`.trim(), eventWidth - 30), x + 16, y + 80);
+    }
+    ctx.restore();
+  });
+
+  const untimed = selectedSections.filter((item) => !item.day || !item.time);
+  ctx.fillStyle = ink;
+  ctx.font = '700 18px "Microsoft YaHei", sans-serif';
+  const untimedText = untimed.length ? `无固定时间：${untimed.map((item) => `${item.code} ${item.section}`).join("、")}` : "无固定时间课程：无";
+  ctx.fillText(shortenText(ctx, untimedText, width - 120), 60, 1180);
+  ctx.fillStyle = "#555555";
+  ctx.font = '500 16px "Microsoft YaHei", sans-serif';
+  ctx.fillText("课程时间来自 CityU Master Class Schedule · 生成日期 2026-07-29", 60, 1225);
+
+  return new Promise((resolve) => {
+    canvas.toBlob((blob) => {
+      if (!blob) return resolve(false);
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = "CityU-MSAIB-Semester-A-课表.png";
+      link.click();
+      URL.revokeObjectURL(url);
+      resolve(true);
+    }, "image/png");
+  });
 }
 
 function conflicts(selectedSections, nextSection) {
@@ -94,7 +255,6 @@ function CourseCard({ course, selectedSections, onToggle, onOpen }) {
       </div>
       <div className="card-sources">
         {course.officialSource && <a href={course.officialSource} target="_blank" rel="noreferrer">官方课程页 <Icon name="arrow" /></a>}
-        {course.aimsUrl && <a href={course.aimsUrl} target="_blank" rel="noreferrer">AIMS <Icon name="arrow" /></a>}
         {xhsCount > 0 && <button onClick={() => onOpen(course)}>小红书原帖 {xhsCount}</button>}
       </div>
       <div className="section-list">
@@ -180,7 +340,6 @@ function DetailDrawer({ course, onClose }) {
           {course.importantNote && <div className="notice"><Icon name="info" /><p>{course.importantNote}</p></div>}
           <div className="source-buttons">
             {course.officialSource && <a href={course.officialSource} target="_blank" rel="noreferrer">官方课程页 <Icon name="arrow" /></a>}
-            {course.aimsUrl && <a href={course.aimsUrl} target="_blank" rel="noreferrer">AIMS 课程页 <Icon name="arrow" /></a>}
           </div>
         </section>
         <section className="review-panel">
@@ -219,6 +378,7 @@ export default function Home() {
   const [selected, setSelected] = useState([]);
   const [detail, setDetail] = useState(null);
   const [hydrated, setHydrated] = useState(false);
+  const [exported, setExported] = useState(false);
 
   useEffect(() => {
     try {
@@ -281,6 +441,14 @@ export default function Home() {
       : [...current, section.crn]);
   }
 
+  async function handleExport() {
+    const success = await exportTimetableImage(selectedSections, selectedCredits);
+    if (success) {
+      setExported(true);
+      window.setTimeout(() => setExported(false), 1800);
+    }
+  }
+
   return (
     <main>
       <header className="topbar">
@@ -321,7 +489,10 @@ export default function Home() {
       <section className="planner-section" id="planner">
         <div className="section-heading">
           <div><span className="section-index">01</span><h2>课表</h2></div>
-          <button className="clear-button" onClick={() => setSelected([])}>清空全部</button>
+          <div className="planner-actions">
+            <button className="export-button" disabled={selectedSections.length === 0} onClick={handleExport}>{exported ? "图片已保存" : "导出课表图片"}</button>
+            <button className="clear-button" onClick={() => setSelected([])}>清空全部</button>
+          </div>
         </div>
         <div className="stat-strip">
           <div><b>{selectedCourseCodes.length}</b><span>门课程</span></div>
@@ -361,7 +532,7 @@ export default function Home() {
         <div className="source-summary">
           <div><b>{data.courses.filter((course) => course.officialSource).length}</b><span>官方课程页面</span></div>
           <div><b>{xhsSources.length + EXTRA_SOURCES.length}</b><span>小红书原帖</span></div>
-          <div><b>36</b><span>AIMS Sections</span></div>
+          <div><b>36</b><span>课程 Sections</span></div>
         </div>
         <div className="source-columns">
           <div className="source-column">
@@ -369,7 +540,7 @@ export default function Home() {
             {data.courses.map((course) => (
               <div className="official-source-row" key={course.code}>
                 <b>{course.code}</b><span>{course.title}</span>
-                <div>{course.officialSource && <a href={course.officialSource} target="_blank" rel="noreferrer">课程页</a>}<a href={course.aimsUrl} target="_blank" rel="noreferrer">AIMS</a></div>
+                <div>{course.officialSource ? <a href={course.officialSource} target="_blank" rel="noreferrer">课程页</a> : <span>暂无公开页面</span>}</div>
               </div>
             ))}
           </div>
@@ -389,7 +560,7 @@ export default function Home() {
         </div>
         <div className="source-note">
           <b>使用说明</b>
-          <p>时间、Section、CRN、教师与教室来自 Master Class Schedule；培养方案结构按 DegreeWorks 整理；最终选课和考核要求以 AIMS、Canvas 与 Programme Office 为准。</p>
+          <p>时间、Section、CRN、教师与教室来自 Master Class Schedule；培养方案结构按 DegreeWorks 整理；最终选课和考核要求以官方选课系统、Canvas 与 Programme Office 为准。</p>
         </div>
       </section>
 
