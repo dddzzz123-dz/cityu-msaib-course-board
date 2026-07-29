@@ -12,6 +12,9 @@ pnpm dev
 
 生产构建使用 Vinext，产物位于 `dist/`，可直接用于 Sites 部署。
 
+项目同时包含 GitHub Pages 工作流。公开仓库命名为
+`cityu-msaib-course-board` 并推送到 `main` 后，工作流会自动构建并发布。
+
 ## 数据口径
 
 - 时间、CRN、Section、教师和教室来自 CityU Master Class Schedule。
