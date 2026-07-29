@@ -1,0 +1,18 @@
+# CityU MSAIB 选课板
+
+CityU MSc Artificial Intelligence in Business 2026/27 Semester A 的静态课程资料与可视化排课工具。
+
+## 本地运行
+
+```bash
+python scripts/build_course_data.py
+pnpm install
+pnpm dev
+```
+
+## 数据口径
+
+- 时间、CRN、Section、教师和教室来自 CityU Master Class Schedule。
+- 培养方案结构按 DegreeWorks 整理。
+- 公开课程经验与官方信息分区呈现，并保留原始链接及年份。
+- 本站不是 CityU 官方网站，最终以 AIMS、Canvas 和 Programme Office 为准。
