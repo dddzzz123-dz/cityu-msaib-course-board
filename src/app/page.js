@@ -253,9 +253,21 @@ function CourseCard({ course, selectedSections, onToggle, onOpen }) {
         <div><b>考试</b><span>{course.exam || "待确认"}</span></div>
         <div><b>工具 / 主题</b><span>{course.tools || "见课程详情"}</span></div>
       </div>
+      <section className="card-review">
+        <div><b>小红书风评总结</b><span>{course.confidence || "公开资料有限"}</span></div>
+        <p>{course.publicReview || "暂未找到足够可靠的公开课程体验，欢迎在下方补充评价。"}</p>
+        {xhsCount > 0 && (
+          <div className="card-originals">
+            <span>相关原帖</span>
+            {course.studentSources.map((source, index) => (
+              <a href={source.url} target="_blank" rel="noreferrer" key={source.url}>原帖 {index + 1}<Icon name="arrow" /></a>
+            ))}
+          </div>
+        )}
+      </section>
       <div className="card-sources">
         {course.officialSource && <a href={course.officialSource} target="_blank" rel="noreferrer">官方课程页 <Icon name="arrow" /></a>}
-        {xhsCount > 0 && <button onClick={() => onOpen(course)}>小红书原帖 {xhsCount}</button>}
+        <button onClick={() => onOpen(course)}>查看完整资料</button>
       </div>
       <div className="section-list">
         {course.sections.map((section) => (
@@ -339,7 +351,7 @@ function QuickCoursePicker({ courses, selectedSections, onToggleCourse, onToggle
 function Timetable({ selectedSections, onRemove }) {
   const startHour = 9;
   const endHour = 22;
-  const hourHeight = 52;
+  const hourHeight = 42;
   const events = selectedSections.filter((item) => item.day && item.time);
   return (
     <div className="timetable-shell">
@@ -431,6 +443,92 @@ function DetailDrawer({ course, onClose }) {
         </section>
       </aside>
     </div>
+  );
+}
+
+function CommunityFeedback({ courses }) {
+  const [courseCode, setCourseCode] = useState("IS5113");
+  const [rating, setRating] = useState(5);
+  const [workload, setWorkload] = useState("适中");
+  const [term, setTerm] = useState("2026/27 Semester A");
+  const [comment, setComment] = useState("");
+  const [sourceUrl, setSourceUrl] = useState("");
+
+  function submitFeedback(event) {
+    event.preventDefault();
+    const course = courses.find((item) => item.code === courseCode);
+    const body = [
+      "## 课程评价",
+      "",
+      `- 课程：${courseCode} ${course?.title || ""}`,
+      `- 综合评分：${rating}/5`,
+      `- 工作量：${workload}`,
+      `- 修读学期：${term || "未填写"}`,
+      "",
+      "### Comment",
+      comment.trim(),
+      "",
+      sourceUrl.trim() ? `相关帖子或资料：${sourceUrl.trim()}` : "",
+      "",
+      "> 此评价通过 MSAIB 课程资料页提交，将作为公开的学生经验记录。",
+    ].filter(Boolean).join("\n");
+    const params = new URLSearchParams({
+      title: `[课程评价] ${courseCode} · ${rating}星`,
+      body,
+    });
+    window.open(`https://github.com/dddzzz123-dz/cityu-msaib-course-board/issues/new?${params.toString()}`, "_blank", "noopener,noreferrer");
+  }
+
+  return (
+    <section className="feedback-section" id="feedback">
+      <div className="feedback-intro">
+        <div><span className="section-index">03</span><span>COMMUNITY NOTES</span></div>
+        <h2>留下你的课程评价</h2>
+        <p>评分和 Comment 会进入公开的课程评价记录。请只分享课程体验，不要填写姓名、学号或教师的私人信息。</p>
+        <div className="feedback-route">
+          <b>提交方式</b>
+          <p>填写后会打开 GitHub 的确认页面，需要登录后点击一次 Submit。网站不会取得你的账号密码。</p>
+        </div>
+      </div>
+      <form className="feedback-form" onSubmit={submitFeedback}>
+        <label>
+          <span>课程</span>
+          <select value={courseCode} onChange={(event) => setCourseCode(event.target.value)}>
+            {courses.map((course) => <option value={course.code} key={course.code}>{course.code} · {course.title}</option>)}
+          </select>
+        </label>
+        <fieldset>
+          <legend>综合评分</legend>
+          <div className="rating-row">
+            {[1, 2, 3, 4, 5].map((value) => (
+              <button type="button" className={rating >= value ? "active" : ""} onClick={() => setRating(value)} aria-label={`${value} 星`} key={value}>★</button>
+            ))}
+            <b>{rating}.0</b>
+          </div>
+        </fieldset>
+        <div className="feedback-pair">
+          <label>
+            <span>工作量</span>
+            <select value={workload} onChange={(event) => setWorkload(event.target.value)}>
+              <option>较轻</option><option>适中</option><option>较重</option><option>非常重</option>
+            </select>
+          </label>
+          <label>
+            <span>修读学期</span>
+            <input value={term} onChange={(event) => setTerm(event.target.value)} />
+          </label>
+        </div>
+        <label>
+          <span>Comment</span>
+          <textarea required minLength={8} value={comment} onChange={(event) => setComment(event.target.value)} placeholder="例如：作业形式、考试难度、课堂节奏、适合什么背景的同学……" />
+        </label>
+        <label>
+          <span>相关帖子或资料链接（选填）</span>
+          <input type="url" value={sourceUrl} onChange={(event) => setSourceUrl(event.target.value)} placeholder="https://" />
+        </label>
+        <button className="feedback-submit" type="submit">前往提交公开评价 <Icon name="arrow" /></button>
+      </form>
+    </section>
   );
 }
 
@@ -530,7 +628,7 @@ export default function Home() {
     <main>
       <header className="topbar">
         <a className="brand" href="#top"><b>MSAIB</b><span>26A</span></a>
-        <nav><a href="#planner">课表</a><a href="#courses">课程</a><a href="#sources">资料来源</a></nav>
+        <nav><a href="#planner">课表</a><a href="#courses">课程</a><a href="#feedback">评价</a><a href="#sources">资料来源</a></nav>
         <span className="update-chip">更新 2026-07-29</span>
       </header>
 
@@ -609,9 +707,11 @@ export default function Home() {
         {filtered.length === 0 && <div className="empty-state">没有符合当前筛选条件的课程。</div>}
       </section>
 
+      <CommunityFeedback courses={data.courses} />
+
       <section className="sources-section" id="sources">
         <div className="section-heading sources-title">
-          <div><span className="section-index">03</span><h2>资料来源</h2></div>
+          <div><span className="section-index">04</span><h2>资料来源</h2></div>
           <p>官方资料用于课程内容、学分与考核结构；小红书帖子只作为往届体验记录。</p>
         </div>
         <div className="source-summary">
