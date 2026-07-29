@@ -10,6 +10,8 @@ pnpm install
 pnpm dev
 ```
 
+生产构建使用 Vinext，产物位于 `dist/`，可直接用于 Sites 部署。
+
 ## 数据口径
 
 - 时间、CRN、Section、教师和教室来自 CityU Master Class Schedule。
