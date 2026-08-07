@@ -832,9 +832,9 @@ export default function Home() {
           <h1>MSAIB 2026/27<br />课程与课表</h1>
         </div>
         <div className="intro-note">
-          <p>收录 2026/27 {termMeta.label} 在 Master Class Schedule 中找到、且 Section 限制包含 MSAIB 的课程。</p>
+          <p>收录 2026/27 Semester A 与 Semester B 在 Master Class Schedule 中找到、且 Section 限制包含 MSAIB 的课程。</p>
           <div className="intro-links">
-            <a href="#courses">{termMeta.courseCount} 门课程</a><a href="#year-progress">查看全年进度</a>
+            <a href="#courses">查看当前学期课程</a><a href="#year-progress">查看全年进度</a>
           </div>
         </div>
       </section>
