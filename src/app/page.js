@@ -822,8 +822,8 @@ export default function Home() {
   }
 
   const preload = activeTerm === "A"
-    ? { title: "IS5113 与 IS5542 已预载", note: "IS5542 默认采用周六 12:00 的 S02；可以在 Section 列表切换。IS6423 安排在 Semester B。" }
-    : { title: "IS6423 已预载", note: "IS5542 两个学期都开；默认放在 Semester A，避免全年重复计算。若在这里选择 IS5542，会自动从 Semester A 移过来。" };
+    ? { title: "AI Core 课程已默认预载", note: "可以在下方展开课程并切换 Section；调整后的时间会立即显示在课表中。" }
+    : { title: "AI Core 课程已默认预载", note: "可以在下方展开课程并切换 Section；若课程已安排在另一学期，选择后会自动移到当前学期。" };
 
   return (
     <main>
@@ -847,7 +847,7 @@ export default function Home() {
       </section>
 
       <section className="year-progress" id="year-progress">
-        <div className="year-progress-copy"><span>FULL YEAR / 2026—27</span><h2>两个学期一起算</h2><p>同一门课只能计一次。选择另一学期的同名课程时，网页会自动移动，不会重复累计学分。</p></div>
+        <div className="year-progress-copy"><span>FULL YEAR / 2026—27</span><h2>学分合计</h2><p>合计 Semester A 与 Semester B 已加入课程的学分；同一门课不会重复计算。</p></div>
         {[
           ["全年", yearly.total, 30], ["AI Core", yearly.ai, 9], ["Business Core", yearly.business, 9], ["Elective", yearly.elective, 12],
         ].map(([label, value, target]) => (
