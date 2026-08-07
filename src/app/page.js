@@ -55,6 +55,13 @@ function shortenText(ctx, text, maxWidth) {
   return `${result}…`;
 }
 
+function sourcePlatform(source) {
+  if (source.type) return source.type;
+  if (source.url?.includes("xiaohongshu.com")) return "小红书";
+  if (source.url?.includes("avalonc.github.io/MScBIS")) return "BIS Navigator";
+  return "学生资料";
+}
+
 function exportTimetableImage(selectedSections, selectedCredits, term) {
   const canvas = document.createElement("canvas");
   const width = 1800;
@@ -366,7 +373,7 @@ function SectionLine({ course, section, chosen, selectedSections, onToggle }) {
 
 function CourseCard({ course, selectedSections, onToggle, onOpen }) {
   const selected = course.sections.filter((section) => selectedSections.some((item) => item.crn === section.crn));
-  const xhsCount = course.studentSources?.length || 0;
+  const reviewSourceCount = course.studentSources?.length || 0;
   return (
     <article className={`course-card ${CATEGORY_CLASS[course.category]}`}>
       <div className="course-topline">
@@ -385,12 +392,12 @@ function CourseCard({ course, selectedSections, onToggle, onOpen }) {
       </div>
       <section className="card-review">
         <div><b>评价总结</b></div>
-        <p>{xhsCount > 0 ? course.publicReview : "暂未找到相关帖子。"}</p>
-        {xhsCount > 0 && (
+        <p>{reviewSourceCount > 0 ? course.publicReview : "暂未找到相关帖子。"}</p>
+        {reviewSourceCount > 0 && (
           <div className="card-originals">
-            <span>相关原帖</span>
+            <span>相关来源</span>
             {course.studentSources.map((source, index) => (
-              <a href={source.url} target="_blank" rel="noreferrer" key={source.url}>原帖 {index + 1}<Icon name="arrow" /></a>
+              <a href={source.url} target="_blank" rel="noreferrer" key={source.url}>来源 {index + 1}<Icon name="arrow" /></a>
             ))}
           </div>
         )}
@@ -747,7 +754,7 @@ export default function Home() {
     elective: yearlyCourses.filter((course) => course.category === "Elective").reduce((sum, course) => sum + course.credit, 0),
   };
 
-  const xhsSources = useMemo(() => {
+  const studentSources = useMemo(() => {
     const seen = new Set();
     const collected = [];
     for (const course of data.courses) {
@@ -925,11 +932,11 @@ export default function Home() {
       <section className="sources-section" id="sources">
         <div className="section-heading sources-title">
           <div><span className="section-index">04</span><h2>资料来源</h2></div>
-          <p>官方资料用于课程内容、学分与考核结构；小红书帖子只作为往届体验记录。</p>
+          <p>官方资料用于课程内容、学分与考核结构；小红书和BIS Navigator只作为往届学生体验记录。</p>
         </div>
         <div className="source-summary">
           <div><b>{data.courses.filter((course) => course.officialSource).length}</b><span>官方课程页面</span></div>
-          <div><b>{xhsSources.length + EXTRA_SOURCES.length}</b><span>小红书原帖</span></div>
+          <div><b>{studentSources.length + EXTRA_SOURCES.length}</b><span>学生评价来源</span></div>
           <div><b>{data.meta.terms.A.sectionCount + data.meta.terms.B.sectionCount}</b><span>A / B Sections</span></div>
         </div>
         <div className="source-columns">
@@ -943,15 +950,15 @@ export default function Home() {
             ))}
           </div>
           <div className="source-column xhs-column">
-            <h3>小红书帖子记录</h3>
+            <h3>学生帖子与课程记录</h3>
             {EXTRA_SOURCES.map((source) => (
               <a className="xhs-source-card" href={source.url} target="_blank" rel="noreferrer" key={source.url}>
                 <span>{source.type}</span><h4>{source.title}</h4><p>{source.note}</p><Icon name="arrow" />
               </a>
             ))}
-            {xhsSources.map((source) => (
+            {studentSources.map((source) => (
               <a className="xhs-source-card" href={source.url} target="_blank" rel="noreferrer" key={source.url}>
-                <span>小红书 · {source.courses.join(" / ")}</span><h4>{source.title}</h4><p>{source.author} · {source.date}</p><Icon name="arrow" />
+                <span>{sourcePlatform(source)} · {source.courses.join(" / ")}</span><h4>{source.title}</h4><p>{source.author} · {source.date}</p><Icon name="arrow" />
               </a>
             ))}
           </div>

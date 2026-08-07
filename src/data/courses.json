@@ -753,7 +753,7 @@
       "exam": "有，2小时",
       "cheatsheet": "近年公开反馈称闭卷；曾有更早年份开卷记录，不能套用到当前学期。",
       "workload": "中高：期末占70%；项目与考试都要求ER图、关系模式和SQL。",
-      "publicReview": "该原帖给出2星，认为课程内容偏数据库与ER基础，SQL只在后几周浅讲，深度不足以直接应付求职面试。",
+      "publicReview": "评价存在差异：小红书原帖认为SQL部分偏浅、对求职面试帮助有限；BIS Navigator历届记录则认为ER建模、关系模式和基础SQL较实用，小组项目会完整设计并实现一个数据库。",
       "confidence": "官方高；考试资料中",
       "officialSource": "https://www.cityu.edu.hk/pg/202526/course/IS5413.pdf",
       "publicSource": "https://avalonc.github.io/MScBIS/MIS/Core_Course/IS5413.html",
@@ -766,6 +766,14 @@
           "url": "https://www.xiaohongshu.com/explore/6a55f2b9000000002100bacd",
           "summary": "个人星级：IS6620 5星、IS6400 5星、IS6941 4星、IS6335 4星、IS5413 2星、IS5940 1星、IS6200 1星；并解释各课工具、实用性和学习体验。",
           "caveat": "作者自述为文转码零基础；跨Sem A/Sem B，且部分课程不在当前MSAIB可选范围。"
+        },
+        {
+          "title": "IS5413 - Database Management Systems",
+          "author": "BIS Navigator 历届学生整理",
+          "date": "更新于 2026-01-04",
+          "url": "https://avalonc.github.io/MScBIS/MIS/Core_Course/IS5413.html",
+          "summary": "汇总多届学生对数据库设计、ER图、关系模式、SQL、小组项目和期末考试的体验。",
+          "caveat": "来自MSBIS学生且跨多个学年；教师、开闭卷和具体考核可能变化。"
         }
       ],
       "prerequisites": "Nil",
@@ -868,7 +876,16 @@
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS5540.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/FIT/Core_Course/IS5540.html",
       "importantNote": "教师差异对体验和考核细节影响较大。",
-      "studentSources": [],
+      "studentSources": [
+        {
+          "title": "IS5540 - Project Management and Quality Assurance",
+          "author": "BIS Navigator 历届学生整理",
+          "date": "更新于 2026-01-04",
+          "url": "https://avalonc.github.io/MScBIS/FIT/Core_Course/IS5540.html",
+          "summary": "汇总多届学生对PMBOK内容、课堂节奏、小组项目、点名和开卷期末的记录。",
+          "caveat": "页面明确提到A/B学期教师不同，体验和考核细节可能随教师变化。"
+        }
+      ],
       "prerequisites": "Nil",
       "precursors": "Nil",
       "exclusiveCourse": "FB5223 FB5223A FB5223B FB5223C",
@@ -1452,7 +1469,16 @@
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS6912.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/elective/IS6/IS6912.html",
       "importantNote": "关键差异：MSAIB 2026/27 AIMS记录为3学分（CRN 10668）；必须向项目办/Canvas确认专属考核与周期。",
-      "studentSources": [],
+      "studentSources": [
+        {
+          "title": "IS6912 - Information Systems Project",
+          "author": "BIS Navigator 学生项目记录",
+          "date": "更新于 2025-08-29",
+          "url": "https://avalonc.github.io/MScBIS/elective/IS6/IS6912.html",
+          "summary": "记录找导师、定题、定期汇报、提交报告与成果，以及自主安排项目进度的实际体验。",
+          "caveat": "原记录针对跨两个学期的旧6学分版本；MSAIB当前AIMS Section为3学分，不能直接套用周期和考核。"
+        }
+      ],
       "prerequisites": "Nil",
       "precursors": "Nil",
       "exclusiveCourse": "IS6911 IS6914 IS6915",
@@ -1724,12 +1750,21 @@
       "exam": "待本学期确认",
       "cheatsheet": "待本学期确认",
       "workload": "中等：阅读、案例与小组讨论为主。",
-      "publicReview": "暂未找到相关帖子。",
+      "publicReview": "历届学生记录称课程不需要编程，以企业IS战略、案例和分析框架为主；常见任务包括课堂讨论、个人分析、小组报告与展示。有人认为内容偏抽象，也有人认为负担较轻、企业案例对面试表达有帮助。",
       "confidence": "官方开课信息已核对；公开评价待补充",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6640.htm",
-      "publicSource": null,
+      "publicSource": "https://avalonc.github.io/MScBIS/elective/IS6/IS6640.html",
       "importantNote": "课程安排与考核可能调整，以本学期 Canvas 为准。",
-      "studentSources": [],
+      "studentSources": [
+        {
+          "title": "IS6640 - Information Systems Planning and Strategy",
+          "author": "BIS Navigator 历届学生整理",
+          "date": "更新于 2026-01-04",
+          "url": "https://avalonc.github.io/MScBIS/elective/IS6/IS6640.html",
+          "summary": "汇总多届学生对案例分析、课堂讨论、个人与小组报告以及case-based期末的体验。",
+          "caveat": "来自不同学年和方向；教师、作业数量与考试形式可能变化。"
+        }
+      ],
       "prerequisites": "Nil",
       "precursors": "Nil",
       "exclusiveCourse": "Nil",
@@ -1797,10 +1832,10 @@
       "exam": "待本学期确认",
       "cheatsheet": "待本学期确认",
       "workload": "中高：需要理解模型并完成分析实践。",
-      "publicReview": "原帖作者认为课程讲解深入浅出，对跨学科学生友好，也肯定了课程的实用性。",
+      "publicReview": "小红书原帖认为课程讲解较易理解、对跨学科学生友好。BIS Navigator的往届记录补充：课堂包含tutorial和个人练习，小组项目做social media分析；当年期末为开卷大题，计算量较大。",
       "confidence": "官方开课信息已核对；公开评价待补充",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6941.htm",
-      "publicSource": null,
+      "publicSource": "https://avalonc.github.io/MScBIS/FIT/FIT_Elective/IS6941.html",
       "importantNote": "课程安排与考核可能调整，以本学期 Canvas 为准。",
       "studentSources": [
         {
@@ -1810,6 +1845,14 @@
           "url": "https://www.xiaohongshu.com/explore/6a55f2b9000000002100bacd",
           "summary": "作者以文转码、零基础视角比较多门 IS 选修课，记录了课程工具、实用性和学习体验。",
           "caveat": "跨 Semester A / B 的个人体验；不同教师和学期的考核可能变化。"
+        },
+        {
+          "title": "IS6941 - Machine Learning & Social Media Analytics",
+          "author": "BIS Navigator 学生记录",
+          "date": "更新于 2026-01-04",
+          "url": "https://avalonc.github.io/MScBIS/FIT/FIT_Elective/IS6941.html",
+          "summary": "记录课程节奏、tutorial个人练习、social media小组项目和开卷期末体验。",
+          "caveat": "记录来自2023版课程；当前教师与考核应以本学期Canvas为准。"
         }
       ],
       "prerequisites": "Nil",
