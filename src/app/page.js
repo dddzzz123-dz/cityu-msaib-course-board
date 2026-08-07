@@ -846,25 +846,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="term-navigation" aria-label="选择学期">
-        <div><span>ACADEMIC YEAR</span><b>2026 / 27</b></div>
-        <div className="term-switch">
-          {TERM_ORDER.map((term) => (
-            <button key={term} className={activeTerm === term ? "active" : ""} onClick={() => { setActiveTerm(term); setDetail(null); }}>
-              <span>SEMESTER</span><b>{term}</b><small>{data.meta.terms[term].courseCount} 门 · {data.meta.terms[term].sectionCount} Sections</small>
-            </button>
-          ))}
-        </div>
-        <a href="#year-progress">全年进度 <Icon name="arrow" /></a>
-      </section>
-
-      <section className="programme-strip">
-        <div><b>毕业要求</b><span>30 credits</span></div>
-        <div><b>AI Core</b><span>9 credits · 三门全修</span></div>
-        <div><b>Business Core</b><span>9 credits · 六选三</span></div>
-        <div><b>Electives</b><span>12 credits · 选四门</span></div>
-      </section>
-
       <section className="year-progress" id="year-progress">
         <div className="year-progress-copy"><span>FULL YEAR / 2026—27</span><h2>两个学期一起算</h2><p>同一门课只能计一次。选择另一学期的同名课程时，网页会自动移动，不会重复累计学分。</p></div>
         {[
@@ -878,12 +859,30 @@ export default function Home() {
         <button className="year-export-button" disabled={yearly.total === 0} onClick={handleYearExport}>{yearExported ? "全年图片已保存" : "导出全年安排"}</button>
       </section>
 
+      <section className="programme-strip">
+        <div><b>毕业要求</b><span>30 credits</span></div>
+        <div><b>AI Core</b><span>9 credits · 三门全修</span></div>
+        <div><b>Business Core</b><span>9 credits · 六选三</span></div>
+        <div><b>Electives</b><span>12 credits · 选四门</span></div>
+      </section>
+
       <section className="core-preload">
         <div className="core-preload-copy"><span>AI CORE / SEMESTER {activeTerm}</span><h2>{preload.title}</h2><p>{preload.note}</p></div>
         <button onClick={restoreCore}>恢复本学期默认核心课</button>
       </section>
 
       <section className="planner-section" id="planner">
+        <div className="term-navigation planner-term-navigation" aria-label="选择要排课的学期">
+          <div><span>COURSE PLANNER</span><b>选择排课学期</b></div>
+          <div className="term-switch">
+            {TERM_ORDER.map((term) => (
+              <button key={term} className={activeTerm === term ? "active" : ""} aria-pressed={activeTerm === term} onClick={() => { setActiveTerm(term); setDetail(null); }}>
+                <span>SEMESTER</span><b>{term}</b><small>{activeTerm === term ? "当前课表" : "点击切换"} · {data.meta.terms[term].courseCount} 门 / {data.meta.terms[term].sectionCount} Sections</small>
+              </button>
+            ))}
+          </div>
+          <div className="term-switch-help"><b>点击选择</b><span>课表与下方课程同步切换</span></div>
+        </div>
         <div className="section-heading">
           <div><span className="section-index">01</span><h2>Semester {activeTerm} 课表</h2></div>
           <div className="planner-actions">

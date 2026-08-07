@@ -73,6 +73,10 @@ svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width:
 .term-switch small { color: #40403c; font-size: 11px; }
 .term-navigation > a { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 18px; color: var(--sky); font-size: 11px; }
 .term-navigation > a:hover { color: var(--green); }
+.term-switch-help { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 15px 18px; background: var(--blue); }
+.term-switch-help b { color: var(--green); font-size: 12px; }
+.term-switch-help span { color: var(--white); font-size: 9px; line-height: 1.4; }
+.planner-term-navigation { max-width: 1540px; margin: 0 auto 42px; border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--blue); }
 
 .year-progress { display: grid; grid-template-columns: minmax(280px,1.35fr) repeat(4,minmax(130px,.65fr)) 150px; align-items: stretch; border-bottom: 1px solid var(--ink); background: #e6edff; }
 .year-progress-copy { padding: 30px 3vw; border-right: 1px solid var(--ink); }
@@ -339,9 +343,12 @@ footer p { margin: 0; color: var(--muted); font-size: 11px; }
 
 @media (max-width: 900px) {
   .term-navigation { grid-template-columns: 155px minmax(0,1fr); }
-  .term-navigation > a { display: none; }
+  .term-navigation > a,.term-switch-help { display: none; }
   .planner-workspace { grid-template-columns: 1fr; }
   .quick-picker { height: 410px; }
+  .filter-bar { grid-template-columns: 1fr; }
+  .filter-group { overflow-x: auto; }
+  .filter-bar select { padding: 12px; }
   .feedback-section { grid-template-columns: 1fr; }
   .feedback-intro { padding: 60px 5vw; border-right: 0; border-bottom: 1px solid var(--ink); }
   .tally-embed-shell { padding: 42px 5vw 54px; }
