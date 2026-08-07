@@ -7,7 +7,8 @@ const DAY_NAMES = { M: "周一", T: "周二", W: "周三", R: "周四", F: "周�
 const DAYS = ["M", "T", "W", "R", "F", "S"];
 const CATEGORY_LABEL = { "AI Core": "AI Core", "Business Core": "Business Core", Elective: "Elective" };
 const CATEGORY_CLASS = { "AI Core": "ai", "Business Core": "business", Elective: "elective" };
-const DEFAULT_AI_CORE = ["14029", "15313"];
+const DEFAULT_SELECTIONS = { A: ["14029", "15313"], B: ["13421"] };
+const TERM_ORDER = ["A", "B"];
 const EXTRA_SOURCES = [
   {
     type: "小红书",
@@ -54,7 +55,7 @@ function shortenText(ctx, text, maxWidth) {
   return `${result}…`;
 }
 
-function exportTimetableImage(selectedSections, selectedCredits) {
+function exportTimetableImage(selectedSections, selectedCredits, term) {
   const canvas = document.createElement("canvas");
   const width = 1800;
   const height = 1280;
@@ -85,7 +86,7 @@ function exportTimetableImage(selectedSections, selectedCredits) {
   ctx.fillText("MSAIB 课程表", 60, 86);
   ctx.font = '600 23px "Cascadia Mono", monospace';
   ctx.fillStyle = "#b9ddff";
-  ctx.fillText("2026/27 SEMESTER A", 62, 132);
+  ctx.fillText(`2026/27 SEMESTER ${term}`, 62, 132);
   ctx.fillStyle = ink;
   ctx.font = '800 48px "Cascadia Mono", monospace';
   ctx.fillText(String(new Set(selectedSections.filter((item) => item.credit > 0).map((item) => item.code)).size), width - 380, 78);
@@ -179,7 +180,7 @@ function exportTimetableImage(selectedSections, selectedCredits) {
   ctx.fillText(shortenText(ctx, untimedText, width - 120), 60, 1180);
   ctx.fillStyle = "#555555";
   ctx.font = '500 16px "Microsoft YaHei", sans-serif';
-  ctx.fillText("课程时间来自 CityU Master Class Schedule · 生成日期 2026-07-29", 60, 1225);
+  ctx.fillText("课程时间来自 CityU Master Class Schedule · 数据更新 2026-08-07", 60, 1225);
 
   return new Promise((resolve) => {
     canvas.toBlob((blob) => {
@@ -187,7 +188,136 @@ function exportTimetableImage(selectedSections, selectedCredits) {
       const link = document.createElement("a");
       const url = URL.createObjectURL(blob);
       link.href = url;
-      link.download = "CityU-MSAIB-Semester-A-课表.png";
+      link.download = `CityU-MSAIB-Semester-${term}-课表.png`;
+      link.click();
+      URL.revokeObjectURL(url);
+      resolve(true);
+    }, "image/png");
+  });
+}
+
+function drawYearTerm(ctx, sections, term, x, y, width, height) {
+  const startHour = 9;
+  const endHour = 22;
+  const headerHeight = 54;
+  const timeWidth = 56;
+  const dayWidth = (width - timeWidth) / DAYS.length;
+  const hourHeight = (height - headerHeight) / (endHour - startHour);
+  const colors = { ai: "#baf43c", business: "#ffd49d", elective: "#b9ddff" };
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(x, y, width, height);
+  ctx.strokeStyle = "#171717";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(x, y, width, height);
+  ctx.fillStyle = "#171717";
+  ctx.fillRect(x, y, timeWidth, headerHeight);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = '800 22px "Cascadia Mono", monospace';
+  ctx.textAlign = "center";
+  ctx.fillText(`SEM ${term}`, x + timeWidth / 2, y + 34);
+
+  DAYS.forEach((day, index) => {
+    const dayX = x + timeWidth + index * dayWidth;
+    ctx.fillStyle = index % 2 ? "#ffffff" : "#e6edff";
+    ctx.fillRect(dayX, y, dayWidth, headerHeight);
+    ctx.strokeStyle = "#171717";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(dayX, y, dayWidth, headerHeight);
+    ctx.fillStyle = "#171717";
+    ctx.font = '800 17px "Microsoft YaHei", sans-serif';
+    ctx.fillText(DAY_NAMES[day], dayX + dayWidth / 2, y + 33);
+  });
+
+  for (let hour = startHour; hour <= endHour; hour += 1) {
+    const lineY = y + headerHeight + (hour - startHour) * hourHeight;
+    ctx.strokeStyle = hour === endHour ? "#171717" : "#d1d1cb";
+    ctx.lineWidth = hour === endHour ? 2 : 1;
+    ctx.beginPath();
+    ctx.moveTo(x, lineY);
+    ctx.lineTo(x + width, lineY);
+    ctx.stroke();
+    if (hour < endHour && hour % 2 === 1) {
+      ctx.fillStyle = "#62625d";
+      ctx.font = '600 12px "Cascadia Mono", monospace';
+      ctx.textAlign = "right";
+      ctx.fillText(`${hour}:00`, x + timeWidth - 8, lineY + 5);
+    }
+  }
+
+  sections.filter((item) => item.day && item.time).forEach((event) => {
+    const [start, end] = splitTime(event.time);
+    const eventX = x + timeWidth + DAYS.indexOf(event.day) * dayWidth + 4;
+    const eventY = y + headerHeight + ((start - startHour * 60) / 60) * hourHeight + 3;
+    const eventWidth = dayWidth - 8;
+    const eventHeight = Math.max(30, ((end - start) / 60) * hourHeight - 6);
+    ctx.fillStyle = colors[CATEGORY_CLASS[event.category]];
+    roundedRect(ctx, eventX, eventY, eventWidth, eventHeight, 6);
+    ctx.fill();
+    ctx.strokeStyle = "#171717";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(eventX + 5, eventY + 3, eventWidth - 10, eventHeight - 6);
+    ctx.clip();
+    ctx.fillStyle = "#171717";
+    ctx.textAlign = "left";
+    ctx.font = '800 14px "Cascadia Mono", monospace';
+    ctx.fillText(event.code, eventX + 7, eventY + 17);
+    if (eventHeight > 36) {
+      ctx.font = '700 10px "Microsoft YaHei", sans-serif';
+      ctx.fillText(`${event.section} · ${event.time.split(" - ")[0]}`, eventX + 7, eventY + 32);
+    }
+    ctx.restore();
+  });
+  ctx.textAlign = "left";
+}
+
+function exportYearPlanImage(selectionsByTerm, yearly) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1800;
+  canvas.height = 1540;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#f7f7f4";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#171717";
+  ctx.fillRect(0, 0, canvas.width, 170);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = '800 62px "Microsoft YaHei", sans-serif';
+  ctx.fillText("MSAIB 全年安排", 58, 82);
+  ctx.fillStyle = "#b9ddff";
+  ctx.font = '700 22px "Cascadia Mono", monospace';
+  ctx.fillText("2026 / 27 · SEMESTER A + B", 60, 126);
+
+  const metrics = [["总学分", yearly.total, 30], ["AI Core", yearly.ai, 9], ["Business Core", yearly.business, 9], ["Elective", yearly.elective, 12]];
+  metrics.forEach(([label, value, target], index) => {
+    const cardX = 60 + index * 420;
+    ctx.fillStyle = index === 0 ? "#baf43c" : "#ffffff";
+    ctx.fillRect(cardX, 205, 390, 110);
+    ctx.strokeStyle = "#171717";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(cardX, 205, 390, 110);
+    ctx.fillStyle = "#171717";
+    ctx.font = '700 16px "Microsoft YaHei", sans-serif';
+    ctx.fillText(label, cardX + 20, 237);
+    ctx.font = '800 35px "Cascadia Mono", monospace';
+    ctx.fillText(`${value} / ${target}`, cardX + 20, 285);
+  });
+
+  drawYearTerm(ctx, selectionsByTerm.A, "A", 60, 355, 1680, 520);
+  drawYearTerm(ctx, selectionsByTerm.B, "B", 60, 920, 1680, 520);
+  ctx.fillStyle = "#555555";
+  ctx.font = '500 16px "Microsoft YaHei", sans-serif';
+  ctx.fillText("课程时间来自 CityU Master Class Schedule · 数据更新 2026-08-07", 60, 1490);
+
+  return new Promise((resolve) => {
+    canvas.toBlob((blob) => {
+      if (!blob) return resolve(false);
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = "CityU-MSAIB-2026-27-全年安排.png";
       link.click();
       URL.revokeObjectURL(url);
       resolve(true);
@@ -285,7 +415,7 @@ function CourseCard({ course, selectedSections, onToggle, onOpen }) {
   );
 }
 
-function QuickCoursePicker({ courses, selectedSections, onToggleSection }) {
+function QuickCoursePicker({ courses, selectedSections, onToggleSection, otherTermCodes, otherTerm }) {
   const [expanded, setExpanded] = useState([]);
   const groups = ["AI Core", "Business Core", "Elective"];
 
@@ -309,13 +439,16 @@ function QuickCoursePicker({ courses, selectedSections, onToggleSection }) {
               const selected = selectedSections.filter((item) => item.code === course.code);
               const selectedMain = selected.find((item) => item.credit > 0) || selected[0];
               const isExpanded = expanded.includes(course.code);
+              const arrangedElsewhere = otherTermCodes.has(course.code);
               return (
-                <div className={`quick-course ${selected.length ? "selected" : ""}`} key={course.code}>
+                <div className={`quick-course ${selected.length ? "selected" : ""} ${arrangedElsewhere ? "other-term" : ""}`} key={course.code}>
                   <div className="quick-course-line">
                     <button className="quick-course-info" onClick={() => toggleExpanded(course.code)} aria-expanded={isExpanded}>
                       <b>{course.code}</b>
                       <span>{course.title}</span>
-                      <small>{selectedMain ? `${selectedMain.section} · ${selectedMain.day ? DAY_NAMES[selectedMain.day] : "无固定时间"}` : `${course.credit} 学分`}</small>
+                      <small>{selectedMain
+                        ? `${selectedMain.section} · ${selectedMain.day ? DAY_NAMES[selectedMain.day] : "无固定时间"}`
+                        : arrangedElsewhere ? `已安排在 Semester ${otherTerm}` : `${course.credit} 学分`}</small>
                     </button>
                     <button className="quick-expand" onClick={() => toggleExpanded(course.code)} aria-label={`${isExpanded ? "收起" : "展开"} ${course.code} 的时间`}>
                       <span className={`quick-chevron ${isExpanded ? "expanded" : ""}`} aria-hidden="true" />
@@ -397,6 +530,9 @@ function DetailDrawer({ course, onClose }) {
   const facts = [
     ["课程内容", course.content],
     ["工具 / 技术", course.tools],
+    ["Prerequisite", course.prerequisites],
+    ["Precursor", course.precursors],
+    ["互斥课程", course.exclusiveCourse],
     ["考核结构", course.assessment],
     ["考试", course.exam],
     ["Cheatsheet / 开卷", course.cheatsheet],
@@ -449,6 +585,8 @@ function CommunityFeedback() {
   const [submitted, setSubmitted] = useState(false);
   const [formVersion, setFormVersion] = useState(0);
 
+  /* Reading the previous client-only selection is the hydration boundary for this static page. */
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const loadEmbeds = () => window.Tally?.loadEmbeds?.();
     const existing = document.querySelector('script[src="https://tally.so/widgets/embed.js"]');
@@ -524,104 +662,193 @@ function CommunityFeedback() {
   );
 }
 
-export default function Home() {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
-  const [day, setDay] = useState("All");
-  const [selected, setSelected] = useState([]);
-  const [detail, setDetail] = useState(null);
-  const [hydrated, setHydrated] = useState(false);
-  const [exported, setExported] = useState(false);
-
-  useEffect(() => {
-    try {
-    const stored = localStorage.getItem("msaib-selected-sections-v2");
-      if (stored === null) {
-        setSelected(DEFAULT_AI_CORE);
-      } else {
-        const saved = JSON.parse(stored);
-        setSelected(Array.isArray(saved) ? saved : DEFAULT_AI_CORE);
-      }
-    } catch {
-      setSelected(DEFAULT_AI_CORE);
-    }
-    setHydrated(true);
-  }, []);
-
-  useEffect(() => {
-    if (hydrated) localStorage.setItem("msaib-selected-sections-v2", JSON.stringify(selected));
-  }, [selected, hydrated]);
-
-  const selectedSections = useMemo(() => selected.map((crn) => {
+function resolveTermSelections(selectionMap, term) {
+  return (selectionMap[term] || []).map((crn) => {
     for (const course of data.courses) {
-      const section = course.sections.find((item) => item.crn === crn);
+      const section = course.offerings?.[term]?.sections.find((item) => item.crn === crn);
       if (section) return { ...section, code: course.code, title: course.title, category: course.category };
     }
     return null;
-  }).filter(Boolean), [selected]);
+  }).filter(Boolean);
+}
 
-  const filtered = useMemo(() => data.courses.filter((course) => {
+function termCourse(course, term) {
+  const offering = course.offerings?.[term];
+  return offering ? { ...course, ...offering, sections: offering.sections } : null;
+}
+
+export default function Home() {
+  const [activeTerm, setActiveTerm] = useState("A");
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All");
+  const [day, setDay] = useState("All");
+  const [selectedByTerm, setSelectedByTerm] = useState(DEFAULT_SELECTIONS);
+  const [detail, setDetail] = useState(null);
+  const [hydrated, setHydrated] = useState(false);
+  const [exported, setExported] = useState(false);
+  const [yearExported, setYearExported] = useState(false);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("msaib-selected-sections-v3");
+      if (stored) {
+        const saved = JSON.parse(stored);
+        setSelectedByTerm({
+          A: Array.isArray(saved.A) ? saved.A : DEFAULT_SELECTIONS.A,
+          B: Array.isArray(saved.B) ? saved.B : DEFAULT_SELECTIONS.B,
+        });
+      } else {
+        const legacy = localStorage.getItem("msaib-selected-sections-v2");
+        const oldA = legacy ? JSON.parse(legacy) : DEFAULT_SELECTIONS.A;
+        setSelectedByTerm({ A: Array.isArray(oldA) ? oldA : DEFAULT_SELECTIONS.A, B: DEFAULT_SELECTIONS.B });
+      }
+    } catch {
+      setSelectedByTerm(DEFAULT_SELECTIONS);
+    }
+    setHydrated(true);
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  useEffect(() => {
+    if (hydrated) localStorage.setItem("msaib-selected-sections-v3", JSON.stringify(selectedByTerm));
+  }, [selectedByTerm, hydrated]);
+
+  const termMeta = data.meta.terms[activeTerm];
+  const otherTerm = activeTerm === "A" ? "B" : "A";
+  const courses = useMemo(() => data.courses.map((course) => termCourse(course, activeTerm)).filter(Boolean), [activeTerm]);
+  const selectedByResolvedTerm = useMemo(() => ({
+    A: resolveTermSelections(selectedByTerm, "A"),
+    B: resolveTermSelections(selectedByTerm, "B"),
+  }), [selectedByTerm]);
+  const selectedSections = selectedByResolvedTerm[activeTerm];
+  const otherTermCodes = new Set(selectedByResolvedTerm[otherTerm].map((item) => item.code));
+
+  const filtered = useMemo(() => courses.filter((course) => {
     const keywordMatch = `${course.code} ${course.title} ${course.tools || ""}`.toLowerCase().includes(query.toLowerCase());
     const categoryMatch = category === "All" || course.category === category;
     const dayMatch = day === "All" || course.sections.some((section) => section.day === day);
     return keywordMatch && categoryMatch && dayMatch;
-  }), [query, category, day]);
+  }), [courses, query, category, day]);
 
   const selectedCourseCodes = [...new Set(selectedSections.filter((item) => item.credit > 0).map((item) => item.code))];
   const selectedCredits = selectedCourseCodes.reduce((sum, code) => sum + (data.courses.find((course) => course.code === code)?.credit || 0), 0);
   const occupiedWeekdays = new Set(selectedSections.map((item) => item.day).filter((item) => ["M", "T", "W", "R", "F"].includes(item)));
   const freeWeekdays = 5 - occupiedWeekdays.size;
   const overlapCount = selectedSections.reduce((sum, section, index) => sum + conflicts(selectedSections.slice(index + 1), section).length, 0);
+
+  const yearlyCourses = useMemo(() => {
+    const selectedCodes = new Set([...selectedByResolvedTerm.A, ...selectedByResolvedTerm.B].filter((item) => item.credit > 0).map((item) => item.code));
+    return data.courses.filter((course) => selectedCodes.has(course.code));
+  }, [selectedByResolvedTerm]);
+  const yearly = {
+    total: yearlyCourses.reduce((sum, course) => sum + course.credit, 0),
+    ai: yearlyCourses.filter((course) => course.category === "AI Core").reduce((sum, course) => sum + course.credit, 0),
+    business: yearlyCourses.filter((course) => course.category === "Business Core").reduce((sum, course) => sum + course.credit, 0),
+    elective: yearlyCourses.filter((course) => course.category === "Elective").reduce((sum, course) => sum + course.credit, 0),
+  };
+
   const xhsSources = useMemo(() => {
     const seen = new Set();
     const collected = [];
     for (const course of data.courses) {
       for (const source of course.studentSources || []) {
-        if (!seen.has(source.url)) {
-          seen.add(source.url);
-          collected.push({ ...source, courses: [] });
+        if (!source.url || seen.has(source.url)) {
+          const record = collected.find((item) => item.url === source.url);
+          if (record && !record.courses.includes(course.code)) record.courses.push(course.code);
+          continue;
         }
-        const record = collected.find((item) => item.url === source.url);
-        if (!record.courses.includes(course.code)) record.courses.push(course.code);
+        seen.add(source.url);
+        collected.push({ ...source, courses: [course.code] });
       }
     }
     return collected;
   }, []);
 
   function toggleSection(course, section) {
-    const siblingCrns = new Set(course.sections.filter((item) => item.credit === section.credit).map((item) => item.crn));
-    setSelected((current) => current.includes(section.crn)
-      ? current.filter((crn) => crn !== section.crn)
-      : [...current.filter((crn) => !siblingCrns.has(crn)), section.crn]);
+    setSelectedByTerm((current) => {
+      const currentTerm = current[activeTerm] || [];
+      if (currentTerm.includes(section.crn)) {
+        return { ...current, [activeTerm]: currentTerm.filter((crn) => crn !== section.crn) };
+      }
+      const siblingCrns = new Set(course.sections.filter((item) => item.credit === section.credit).map((item) => item.crn));
+      const otherCrns = new Set(data.courses.find((item) => item.code === course.code)?.offerings?.[otherTerm]?.sections.map((item) => item.crn) || []);
+      return {
+        ...current,
+        [activeTerm]: [...currentTerm.filter((crn) => !siblingCrns.has(crn)), section.crn],
+        [otherTerm]: (current[otherTerm] || []).filter((crn) => !otherCrns.has(crn)),
+      };
+    });
+  }
+
+  function removeSection(section) {
+    setSelectedByTerm((current) => ({ ...current, [activeTerm]: current[activeTerm].filter((crn) => crn !== section.crn) }));
+  }
+
+  function restoreCore() {
+    setSelectedByTerm((current) => {
+      const termCoreCrns = new Set(data.courses.filter((course) => course.category === "AI Core").flatMap((course) => course.offerings?.[activeTerm]?.sections.map((item) => item.crn) || []));
+      const defaults = DEFAULT_SELECTIONS[activeTerm];
+      const defaultCodes = new Set(resolveTermSelections({ [activeTerm]: defaults }, activeTerm).map((item) => item.code));
+      const otherCoreCrns = new Set(data.courses.filter((course) => defaultCodes.has(course.code)).flatMap((course) => course.offerings?.[otherTerm]?.sections.map((item) => item.crn) || []));
+      return {
+        ...current,
+        [activeTerm]: [...current[activeTerm].filter((crn) => !termCoreCrns.has(crn)), ...defaults],
+        [otherTerm]: current[otherTerm].filter((crn) => !otherCoreCrns.has(crn)),
+      };
+    });
   }
 
   async function handleExport() {
-    const success = await exportTimetableImage(selectedSections, selectedCredits);
+    const success = await exportTimetableImage(selectedSections, selectedCredits, activeTerm);
     if (success) {
       setExported(true);
       window.setTimeout(() => setExported(false), 1800);
     }
   }
 
+  async function handleYearExport() {
+    const success = await exportYearPlanImage(selectedByResolvedTerm, yearly);
+    if (success) {
+      setYearExported(true);
+      window.setTimeout(() => setYearExported(false), 1800);
+    }
+  }
+
+  const preload = activeTerm === "A"
+    ? { title: "IS5113 与 IS5542 已预载", note: "IS5542 默认采用周六 12:00 的 S02；可以在 Section 列表切换。IS6423 安排在 Semester B。" }
+    : { title: "IS6423 已预载", note: "IS5542 两个学期都开；默认放在 Semester A，避免全年重复计算。若在这里选择 IS5542，会自动从 Semester A 移过来。" };
+
   return (
     <main>
       <header className="topbar">
-        <a className="brand" href="#top"><b>MSAIB</b><span>26A</span></a>
-        <nav><a href="#planner">课表</a><a href="#courses">课程</a><a href="#feedback">评价</a><a href="#sources">资料来源</a></nav>
-        <span className="update-chip">更新 2026-07-29</span>
+        <a className="brand" href="#top"><b>MSAIB</b><span>26{activeTerm}</span></a>
+        <nav><a href="#planner">课表</a><a href="#year-progress">全年</a><a href="#courses">课程</a><a href="#feedback">评价</a><a href="#sources">资料来源</a></nav>
+        <span className="update-chip">更新 2026-08-07</span>
       </header>
 
       <section className="intro" id="top">
         <div className="intro-title">
           <p>City University of Hong Kong</p>
-          <h1>MSAIB Semester A<br />课程与课表</h1>
+          <h1>MSAIB {termMeta.label}<br />课程与课表</h1>
         </div>
         <div className="intro-note">
-          <p>收录 2026/27 Semester A 在 Master Class Schedule 中找到、且限制包含 MSAIB 的课程与 Section。</p>
+          <p>收录 2026/27 {termMeta.label} 在 Master Class Schedule 中找到、且 Section 限制包含 MSAIB 的课程。</p>
           <div className="intro-links">
-            <a href="#courses">14 门课程</a><a href="#sources">官方与公开资料</a>
+            <a href="#courses">{termMeta.courseCount} 门课程</a><a href="#year-progress">查看全年进度</a>
           </div>
         </div>
+      </section>
+
+      <section className="term-navigation" aria-label="选择学期">
+        <div><span>ACADEMIC YEAR</span><b>2026 / 27</b></div>
+        <div className="term-switch">
+          {TERM_ORDER.map((term) => (
+            <button key={term} className={activeTerm === term ? "active" : ""} onClick={() => { setActiveTerm(term); setDetail(null); }}>
+              <span>SEMESTER</span><b>{term}</b><small>{data.meta.terms[term].courseCount} 门 · {data.meta.terms[term].sectionCount} Sections</small>
+            </button>
+          ))}
+        </div>
+        <a href="#year-progress">全年进度 <Icon name="arrow" /></a>
       </section>
 
       <section className="programme-strip">
@@ -631,45 +858,53 @@ export default function Home() {
         <div><b>Electives</b><span>12 credits · 选四门</span></div>
       </section>
 
+      <section className="year-progress" id="year-progress">
+        <div className="year-progress-copy"><span>FULL YEAR / 2026—27</span><h2>两个学期一起算</h2><p>同一门课只能计一次。选择另一学期的同名课程时，网页会自动移动，不会重复累计学分。</p></div>
+        {[
+          ["全年", yearly.total, 30], ["AI Core", yearly.ai, 9], ["Business Core", yearly.business, 9], ["Elective", yearly.elective, 12],
+        ].map(([label, value, target]) => (
+          <div className="progress-meter" key={label}>
+            <div><b>{label}</b><span>{value} / {target}</span></div>
+            <i><span style={{ width: `${Math.min(100, (value / target) * 100)}%` }} /></i>
+          </div>
+        ))}
+        <button className="year-export-button" disabled={yearly.total === 0} onClick={handleYearExport}>{yearExported ? "全年图片已保存" : "导出全年安排"}</button>
+      </section>
+
       <section className="core-preload">
-        <div className="core-preload-copy">
-          <span>AI CORE / 本学期</span>
-          <h2>IS5113 与 IS5542 已预载</h2>
-          <p>IS5542 默认采用周六 12:00 的 S02；可在课程列表切换到 S01。第三门 AI Core IS6423 本学期未找到开课记录。</p>
-        </div>
-        <button onClick={() => setSelected(DEFAULT_AI_CORE)}>恢复默认核心课</button>
+        <div className="core-preload-copy"><span>AI CORE / SEMESTER {activeTerm}</span><h2>{preload.title}</h2><p>{preload.note}</p></div>
+        <button onClick={restoreCore}>恢复本学期默认核心课</button>
       </section>
 
       <section className="planner-section" id="planner">
         <div className="section-heading">
-          <div><span className="section-index">01</span><h2>课表</h2></div>
+          <div><span className="section-index">01</span><h2>Semester {activeTerm} 课表</h2></div>
           <div className="planner-actions">
-            <button className="export-button" disabled={selectedSections.length === 0} onClick={handleExport}>{exported ? "图片已保存" : "导出课表图片"}</button>
-            <button className="clear-button" onClick={() => setSelected([])}>清空全部</button>
+            <button className="export-button" disabled={selectedSections.length === 0} onClick={handleExport}>{exported ? "图片已保存" : "导出本学期课表"}</button>
+            <button className="clear-button" onClick={() => setSelectedByTerm((current) => ({ ...current, [activeTerm]: [] }))}>清空本学期</button>
           </div>
         </div>
         <div className="stat-strip">
           <div><b>{selectedCourseCodes.length}</b><span>门课程</span></div>
-          <div><b>{selectedCredits}</b><span>已排学分</span></div>
+          <div><b>{selectedCredits}</b><span>本学期学分</span></div>
           <div className={freeWeekdays >= 4 ? "good" : ""}><b>{freeWeekdays}</b><span>工作日空闲天数</span></div>
           <div className={overlapCount ? "warning" : ""}><b>{overlapCount}</b><span>时间冲突</span></div>
           <p>{freeWeekdays >= 4 ? "当前周一至周五至少有 4 个完整无课日。" : "空闲天数只按整天无课计算。"}</p>
         </div>
         <div className="planner-workspace">
-          <QuickCoursePicker
-            courses={data.courses}
-            selectedSections={selectedSections}
-            onToggleSection={toggleSection}
-          />
-          <Timetable selectedSections={selectedSections} onRemove={(section) => setSelected((current) => current.filter((crn) => crn !== section.crn))} />
+          <QuickCoursePicker courses={courses} selectedSections={selectedSections} onToggleSection={toggleSection} otherTermCodes={otherTermCodes} otherTerm={otherTerm} />
+          <Timetable selectedSections={selectedSections} onRemove={removeSection} />
         </div>
       </section>
 
       <section className="course-section" id="courses">
         <div className="section-heading course-title-row">
-          <div><span className="section-index">02</span><h2>课程</h2></div>
-          <p>这里是课程详细资料，包括考核信息、工具主题、Section 和公开经验。快速排课请使用上方课表旁的列表。</p>
+          <div><span className="section-index">02</span><h2>{termMeta.label} 课程</h2></div>
+          <p>课程介绍和评价资料跨学期共用；Section、CRN、时间、教师和教室按当前学期切换。</p>
         </div>
+        {data.meta.unavailable?.[activeTerm]?.map((item) => (
+          <div className="term-unavailable" key={item.code}><b>{item.code}</b><span>{item.reason}</span></div>
+        ))}
         <div className="filter-bar">
           <label className="search-box"><Icon name="search" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="课程代码、名称或工具" /></label>
           <div className="filter-group">
@@ -695,7 +930,7 @@ export default function Home() {
         <div className="source-summary">
           <div><b>{data.courses.filter((course) => course.officialSource).length}</b><span>官方课程页面</span></div>
           <div><b>{xhsSources.length + EXTRA_SOURCES.length}</b><span>小红书原帖</span></div>
-          <div><b>36</b><span>课程 Sections</span></div>
+          <div><b>{data.meta.terms.A.sectionCount + data.meta.terms.B.sectionCount}</b><span>A / B Sections</span></div>
         </div>
         <div className="source-columns">
           <div className="source-column">
@@ -721,13 +956,10 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className="source-note">
-          <b>使用说明</b>
-          <p>时间、Section、CRN、教师与教室来自 Master Class Schedule；培养方案结构按 DegreeWorks 整理；最终选课和考核要求以官方选课系统、Canvas 与 Programme Office 为准。</p>
-        </div>
+        <div className="source-note"><b>使用说明</b><p>时间、Section、CRN、教师与教室来自 Master Class Schedule；培养方案结构按 DegreeWorks 整理；最终选课和考核要求以官方选课系统、Canvas 与 Programme Office 为准。</p></div>
       </section>
 
-      <footer><div className="brand"><b>MSAIB</b><span>26A</span></div><p>非 CityU 官方网站 · 资料整理页</p></footer>
+      <footer><div className="brand"><b>MSAIB</b><span>26{activeTerm}</span></div><p>非 CityU 官方网站 · 资料整理页</p></footer>
       <DetailDrawer course={detail} onClose={() => setDetail(null)} />
     </main>
   );

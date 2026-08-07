@@ -59,6 +59,36 @@ svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width:
 .intro-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
 .intro-links a { padding: 9px 11px; border: 1px solid var(--ink); background: var(--paper); font-size: 12px; }
 
+.term-navigation { display: grid; grid-template-columns: 190px minmax(0,1fr) 150px; min-height: 94px; border-bottom: 1px solid var(--ink); background: var(--ink); color: var(--white); }
+.term-navigation > div:first-child { display: flex; flex-direction: column; justify-content: center; padding: 18px 24px; }
+.term-navigation > div:first-child span { color: var(--sky); font: 700 9px "Cascadia Mono", monospace; letter-spacing: .08em; }
+.term-navigation > div:first-child b { margin-top: 7px; font: 800 18px "Cascadia Mono", monospace; }
+.term-switch { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-inline: 1px solid var(--white); }
+.term-switch button { display: grid; grid-template-columns: auto 44px 1fr; align-items: center; gap: 10px; padding: 14px 22px; color: var(--ink); border: 0; border-right: 1px solid var(--ink); background: var(--white); text-align: left; cursor: pointer; }
+.term-switch button:last-child { border-right: 0; }
+.term-switch button:hover { background: #e6edff; }
+.term-switch button.active { background: var(--green); }
+.term-switch span { color: var(--blue); font: 800 9px "Cascadia Mono", monospace; }
+.term-switch b { font: 850 34px/1 "Cascadia Mono", monospace; }
+.term-switch small { color: #40403c; font-size: 11px; }
+.term-navigation > a { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 18px; color: var(--sky); font-size: 11px; }
+.term-navigation > a:hover { color: var(--green); }
+
+.year-progress { display: grid; grid-template-columns: minmax(280px,1.35fr) repeat(4,minmax(130px,.65fr)) 150px; align-items: stretch; border-bottom: 1px solid var(--ink); background: #e6edff; }
+.year-progress-copy { padding: 30px 3vw; border-right: 1px solid var(--ink); }
+.year-progress-copy > span { color: var(--blue); font: 800 10px "Cascadia Mono", monospace; }
+.year-progress-copy h2 { margin: 7px 0 8px; font-size: 25px; letter-spacing: -.03em; }
+.year-progress-copy p { max-width: 550px; margin: 0; color: #455064; font-size: 12px; line-height: 1.55; }
+.progress-meter { display: flex; flex-direction: column; justify-content: center; gap: 13px; padding: 22px 18px; border-right: 1px solid var(--ink); background: var(--white); }
+.progress-meter > div { display: flex; justify-content: space-between; gap: 8px; }
+.progress-meter b { font-size: 11px; }
+.progress-meter span { font: 700 11px "Cascadia Mono", monospace; }
+.progress-meter > i { height: 10px; display: block; overflow: hidden; border: 1px solid var(--ink); background: var(--soft); }
+.progress-meter > i span { height: 100%; display: block; background: var(--blue); }
+.year-export-button { min-width: 0; padding: 16px; color: var(--white); border: 0; background: var(--blue); cursor: pointer; font-size: 11px; font-weight: 750; }
+.year-export-button:hover { background: var(--ink); color: var(--green); }
+.year-export-button:disabled { background: #d0d0ca; color: #777; cursor: not-allowed; }
+
 .programme-strip { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid var(--ink); background: var(--white); }
 .programme-strip > div { padding: 18px 3vw; border-right: 1px solid var(--ink); }
 .programme-strip > div:last-child { border-right: 0; }
@@ -107,6 +137,8 @@ svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width:
 .quick-group > h4 { position: sticky; top: 0; z-index: 2; margin: 0; padding: 8px 12px; border-bottom: 1px solid var(--ink); background: #e6edff; color: var(--blue); font: 800 10px "Cascadia Mono", monospace; text-transform: uppercase; }
 .quick-course { border-bottom: 1px solid var(--line); }
 .quick-course.selected { background: #f2ffd4; }
+.quick-course.other-term:not(.selected) { background: #fff3c9; }
+.quick-course.other-term:not(.selected) .quick-course-info small { color: #795800; font-weight: 700; }
 .quick-course-line { display: grid; grid-template-columns: minmax(0,1fr) 34px; align-items: stretch; }
 .quick-course-info { min-width: 0; display: grid; grid-template-columns: 59px 1fr; gap: 2px 7px; padding: 10px 9px 9px 12px; border: 0; background: transparent; text-align: left; color: inherit; cursor: pointer; }
 .quick-course-info b { grid-row: 1/3; align-self: center; font: 800 11px "Cascadia Mono", monospace; }
@@ -202,6 +234,9 @@ svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width:
 .micro-tag,.clash-tag { grid-column: 2/4; width: max-content; padding: 2px 5px; background: var(--soft); font-size: 9px; color: var(--ink); }
 .clash-tag { background: #ffd1c4; color: #8c2200; }
 .empty-state { max-width: 1540px; margin: auto; padding: 50px; text-align: center; border: 1px dashed var(--ink); }
+.term-unavailable { max-width: 1540px; margin: 0 auto 18px; display: grid; grid-template-columns: 90px 1fr; border: 1px solid var(--ink); background: #fff3bc; }
+.term-unavailable b { padding: 14px 16px; border-right: 1px solid var(--ink); font: 800 12px "Cascadia Mono", monospace; }
+.term-unavailable span { padding: 14px 16px; color: #544b27; font-size: 12px; line-height: 1.5; }
 
 .feedback-section { display: grid; grid-template-columns: .82fr 1.18fr; border-bottom: 1px solid var(--ink); background: var(--white); }
 .feedback-intro { padding: 76px max(4vw,40px); border-right: 1px solid var(--ink); background: var(--green); }
@@ -296,9 +331,15 @@ footer p { margin: 0; color: var(--muted); font-size: 11px; }
   .source-columns { grid-template-columns: 1fr; }
   .planner-workspace { grid-template-columns: 240px minmax(0,1fr); }
   .day-head span { display: none; }
+  .year-progress { grid-template-columns: repeat(4,1fr); }
+  .year-progress-copy { grid-column: 1/-1; border-right: 0; border-bottom: 1px solid var(--ink); }
+  .progress-meter:nth-of-type(5) { border-right: 0; }
+  .year-export-button { grid-column: 1/-1; padding: 14px; }
 }
 
 @media (max-width: 900px) {
+  .term-navigation { grid-template-columns: 155px minmax(0,1fr); }
+  .term-navigation > a { display: none; }
   .planner-workspace { grid-template-columns: 1fr; }
   .quick-picker { height: 410px; }
   .feedback-section { grid-template-columns: 1fr; }
@@ -315,6 +356,18 @@ footer p { margin: 0; color: var(--muted); font-size: 11px; }
   .intro h1 { font-size: 50px; }
   .intro-note { padding: 35px 20px; }
   .intro-note > p { font-size: 15px; }
+  .term-navigation { grid-template-columns: 1fr; }
+  .term-navigation > div:first-child { display: none; }
+  .term-switch { border-inline: 0; }
+  .term-switch button { grid-template-columns: 1fr auto; gap: 3px 10px; padding: 12px 14px; }
+  .term-switch span { grid-column: 1; }
+  .term-switch b { grid-column: 2; grid-row: 1/3; font-size: 29px; }
+  .term-switch small { grid-column: 1; font-size: 9px; }
+  .year-progress { grid-template-columns: repeat(2,1fr); }
+  .year-progress-copy { padding: 25px 20px; }
+  .progress-meter { padding: 17px 14px; }
+  .progress-meter:nth-of-type(3),.progress-meter:nth-of-type(5) { border-right: 0; }
+  .year-export-button { grid-column: 1/-1; }
   .programme-strip { grid-template-columns: 1fr; }
   .programme-strip > div { border-right: 0; border-bottom: 1px solid var(--ink); }
   .programme-strip > div:last-child { border-bottom: 0; }
@@ -344,6 +397,8 @@ footer p { margin: 0; color: var(--muted); font-size: 11px; }
   .filter-group { overflow-x: auto; }
   .filter-group button { flex: 1; }
   .filter-bar select { padding: 12px; }
+  .term-unavailable { grid-template-columns: 1fr; }
+  .term-unavailable b { border-right: 0; border-bottom: 1px solid var(--ink); }
   .course-topline { flex-wrap: wrap; }
   .core-mark { margin-left: 0; }
   .course-heading { align-items: start; }

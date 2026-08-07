@@ -21,7 +21,7 @@
     "@eslint/eslintrc": "3.3.6",
     "@vitejs/plugin-react": "6.0.0",
     "@vitejs/plugin-rsc": "0.5.26",
-    "eslint": "10.8.0",
+    "eslint": "9.39.2",
     "eslint-config-next": "16.2.12",
     "vite": "8.0.0"
   }
