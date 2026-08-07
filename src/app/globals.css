@@ -78,21 +78,6 @@ svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width:
 .term-switch-help span { color: var(--white); font-size: 9px; line-height: 1.4; }
 .planner-term-navigation { max-width: 1540px; margin: 0 auto 42px; border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--blue); }
 
-.year-progress { display: grid; grid-template-columns: minmax(280px,1.35fr) repeat(4,minmax(130px,.65fr)) 150px; align-items: stretch; border-bottom: 1px solid var(--ink); background: #e6edff; }
-.year-progress-copy { padding: 30px 3vw; border-right: 1px solid var(--ink); }
-.year-progress-copy > span { color: var(--blue); font: 800 10px "Cascadia Mono", monospace; }
-.year-progress-copy h2 { margin: 7px 0 8px; font-size: 25px; letter-spacing: -.03em; }
-.year-progress-copy p { max-width: 550px; margin: 0; color: #455064; font-size: 12px; line-height: 1.55; }
-.progress-meter { display: flex; flex-direction: column; justify-content: center; gap: 13px; padding: 22px 18px; border-right: 1px solid var(--ink); background: var(--white); }
-.progress-meter > div { display: flex; justify-content: space-between; gap: 8px; }
-.progress-meter b { font-size: 11px; }
-.progress-meter span { font: 700 11px "Cascadia Mono", monospace; }
-.progress-meter > i { height: 10px; display: block; overflow: hidden; border: 1px solid var(--ink); background: var(--soft); }
-.progress-meter > i span { height: 100%; display: block; background: var(--blue); }
-.year-export-button { min-width: 0; padding: 16px; color: var(--white); border: 0; background: var(--blue); cursor: pointer; font-size: 11px; font-weight: 750; }
-.year-export-button:hover { background: var(--ink); color: var(--green); }
-.year-export-button:disabled { background: #d0d0ca; color: #777; cursor: not-allowed; }
-
 .programme-strip { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid var(--ink); background: var(--white); }
 .programme-strip > div { padding: 18px 3vw; border-right: 1px solid var(--ink); }
 .programme-strip > div:last-child { border-right: 0; }
@@ -100,16 +85,14 @@ svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width:
 .programme-strip b { margin-bottom: 7px; color: var(--blue); font: 700 11px "Cascadia Mono", monospace; text-transform: uppercase; }
 .programme-strip span { font-size: 14px; }
 
-.core-preload { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 30px; padding: 34px 5vw; border-bottom: 1px solid var(--ink); background: var(--sky); }
-.core-preload-copy > span { font: 700 11px "Cascadia Mono", monospace; color: var(--blue); }
-.core-preload h2 { margin: 8px 0 9px; font-size: 27px; letter-spacing: -.025em; }
-.core-preload p { margin: 0; max-width: 850px; color: #354154; line-height: 1.65; font-size: 14px; }
-.core-preload button,.clear-button,.export-button { padding: 11px 14px; border: 1px solid var(--ink); background: var(--white); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
-.core-preload button:hover,.clear-button:hover,.export-button:hover { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
-.planner-actions { display: flex !important; align-items: center !important; gap: 10px !important; }
+.clear-button,.export-button,.year-export-button,.reset-button { padding: 9px 11px; border: 1px solid var(--ink); background: var(--white); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); font-size: 11px; white-space: nowrap; }
+.clear-button:hover,.export-button:hover,.year-export-button:hover,.reset-button:hover { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.planner-actions { max-width: 720px; display: flex !important; align-items: center !important; justify-content: flex-end; flex-wrap: wrap; gap: 9px !important; }
 .export-button { background: var(--blue); color: var(--white); font-weight: 700; }
-.export-button:disabled { color: #777; background: #e7e7e2; cursor: not-allowed; box-shadow: none; }
-.export-button:disabled:hover { transform: none; }
+.year-export-button { background: var(--ink); color: var(--green); font-weight: 700; }
+.reset-button { background: var(--green); }
+.export-button:disabled,.year-export-button:disabled { color: #777; background: #e7e7e2; cursor: not-allowed; box-shadow: none; }
+.export-button:disabled:hover,.year-export-button:disabled:hover { transform: none; }
 
 .planner-section,.course-section,.sources-section { padding: 82px 4vw 96px; }
 .planner-section { background: var(--white); border-bottom: 1px solid var(--ink); }
@@ -131,7 +114,22 @@ svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width:
 .stat-strip > p { align-self: center; margin: 0; padding: 15px 22px; font-size: 13px; line-height: 1.5; }
 
 .planner-workspace { max-width: 1540px; margin: auto; display: grid; grid-template-columns: 280px minmax(0,1fr); gap: 12px; align-items: start; }
-.quick-picker { height: 602px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ink); background: var(--white); }
+.planner-sidebar { min-width: 0; height: 602px; display: flex; flex-direction: column; gap: 12px; }
+.planner-progress { flex: 0 0 auto; border: 1px solid var(--ink); background: #e6edff; }
+.planner-progress-head { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding: 13px 14px 11px; border-bottom: 1px solid var(--ink); }
+.planner-progress-head div span,.planner-progress-head div b { display: block; }
+.planner-progress-head div span { color: var(--blue); font: 800 8px "Cascadia Mono", monospace; }
+.planner-progress-head div b { margin-top: 5px; font-size: 17px; }
+.planner-progress-head strong { font: 850 30px/1 "Cascadia Mono", monospace; }
+.planner-progress-head strong small { margin-left: 2px; color: var(--muted); font-size: 12px; }
+.planner-progress-list { padding: 5px 12px 8px; background: var(--white); }
+.planner-progress-row { padding: 6px 0; }
+.planner-progress-row > div { display: flex; justify-content: space-between; gap: 8px; }
+.planner-progress-row b { font-size: 9px; }
+.planner-progress-row span { font: 700 9px "Cascadia Mono", monospace; }
+.planner-progress-row > i { height: 6px; display: block; margin-top: 5px; overflow: hidden; border: 1px solid var(--ink); background: var(--soft); }
+.planner-progress-row > i span { height: 100%; display: block; background: var(--blue); transition: width .18s ease; }
+.quick-picker { min-height: 0; flex: 1 1 auto; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ink); background: var(--white); }
 .quick-picker-head { flex: 0 0 auto; padding: 17px 16px 15px; border-bottom: 1px solid var(--ink); background: var(--green); }
 .quick-picker-head > div { display: flex; align-items: baseline; gap: 10px; }
 .quick-picker-head span { color: var(--blue); font: 800 10px "Cascadia Mono", monospace; }
@@ -335,17 +333,14 @@ footer p { margin: 0; color: var(--muted); font-size: 11px; }
   .source-columns { grid-template-columns: 1fr; }
   .planner-workspace { grid-template-columns: 240px minmax(0,1fr); }
   .day-head span { display: none; }
-  .year-progress { grid-template-columns: repeat(4,1fr); }
-  .year-progress-copy { grid-column: 1/-1; border-right: 0; border-bottom: 1px solid var(--ink); }
-  .progress-meter:nth-of-type(5) { border-right: 0; }
-  .year-export-button { grid-column: 1/-1; padding: 14px; }
 }
 
 @media (max-width: 900px) {
   .term-navigation { grid-template-columns: 155px minmax(0,1fr); }
   .term-navigation > a,.term-switch-help { display: none; }
-  .planner-workspace { grid-template-columns: 1fr; }
-  .quick-picker { height: 410px; }
+  .planner-section .section-heading { flex-direction: column; align-items: flex-start; }
+  .planner-actions { width: 100%; justify-content: flex-start; }
+  .planner-workspace { grid-template-columns: 220px minmax(0,1fr); }
   .filter-bar { grid-template-columns: 1fr; }
   .filter-group { overflow-x: auto; }
   .filter-bar select { padding: 12px; }
@@ -370,15 +365,9 @@ footer p { margin: 0; color: var(--muted); font-size: 11px; }
   .term-switch span { grid-column: 1; }
   .term-switch b { grid-column: 2; grid-row: 1/3; font-size: 29px; }
   .term-switch small { grid-column: 1; font-size: 9px; }
-  .year-progress { grid-template-columns: repeat(2,1fr); }
-  .year-progress-copy { padding: 25px 20px; }
-  .progress-meter { padding: 17px 14px; }
-  .progress-meter:nth-of-type(3),.progress-meter:nth-of-type(5) { border-right: 0; }
-  .year-export-button { grid-column: 1/-1; }
   .programme-strip { grid-template-columns: 1fr; }
   .programme-strip > div { border-right: 0; border-bottom: 1px solid var(--ink); }
   .programme-strip > div:last-child { border-bottom: 0; }
-  .core-preload { grid-template-columns: 1fr; padding: 28px 20px; }
   .planner-section,.course-section,.sources-section { padding: 62px 15px 72px; }
   .section-heading { align-items: start; }
   .section-heading h2 { font-size: 48px; }
@@ -386,7 +375,12 @@ footer p { margin: 0; color: var(--muted); font-size: 11px; }
   .planner-section .section-heading { flex-direction: column; }
   .planner-actions { width: 100%; }
   .planner-actions button { flex: 1; }
-  .quick-picker { height: 430px; }
+  .planner-workspace { grid-template-columns: 1fr; }
+  .planner-sidebar { height: auto; }
+  .planner-progress-list { display: grid; grid-template-columns: repeat(3,1fr); padding: 0; }
+  .planner-progress-row { padding: 9px; border-right: 1px solid var(--ink); }
+  .planner-progress-row:last-child { border-right: 0; }
+  .quick-picker { height: 430px; flex: none; }
   .quick-picker-head p { max-width: 310px; }
   .timetable { grid-template-columns: 41px repeat(6,minmax(0,1fr)); }
   .day-head { height: 45px; justify-content: center; padding: 7px 2px; }

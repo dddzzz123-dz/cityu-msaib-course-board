@@ -821,10 +821,6 @@ export default function Home() {
     }
   }
 
-  const preload = activeTerm === "A"
-    ? { title: "AI Core 课程已默认预载", note: "可以在下方展开课程并切换 Section；调整后的时间会立即显示在课表中。" }
-    : { title: "AI Core 课程已默认预载", note: "可以在下方展开课程并切换 Section；若课程已安排在另一学期，选择后会自动移到当前学期。" };
-
   return (
     <main>
       <header className="topbar">
@@ -846,29 +842,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="year-progress" id="year-progress">
-        <div className="year-progress-copy"><span>FULL YEAR / 2026—27</span><h2>学分合计</h2><p>合计 Semester A 与 Semester B 已加入课程的学分；同一门课不会重复计算。</p></div>
-        {[
-          ["全年", yearly.total, 30], ["AI Core", yearly.ai, 9], ["Business Core", yearly.business, 9], ["Elective", yearly.elective, 12],
-        ].map(([label, value, target]) => (
-          <div className="progress-meter" key={label}>
-            <div><b>{label}</b><span>{value} / {target}</span></div>
-            <i><span style={{ width: `${Math.min(100, (value / target) * 100)}%` }} /></i>
-          </div>
-        ))}
-        <button className="year-export-button" disabled={yearly.total === 0} onClick={handleYearExport}>{yearExported ? "全年图片已保存" : "导出全年安排"}</button>
-      </section>
-
       <section className="programme-strip">
         <div><b>毕业要求</b><span>30 credits</span></div>
         <div><b>AI Core</b><span>9 credits · 三门全修</span></div>
         <div><b>Business Core</b><span>9 credits · 六选三</span></div>
         <div><b>Electives</b><span>12 credits · 选四门</span></div>
-      </section>
-
-      <section className="core-preload">
-        <div className="core-preload-copy"><span>AI CORE / SEMESTER {activeTerm}</span><h2>{preload.title}</h2><p>{preload.note}</p></div>
-        <button onClick={restoreCore}>恢复本学期默认核心课</button>
       </section>
 
       <section className="planner-section" id="planner">
@@ -887,6 +865,8 @@ export default function Home() {
           <div><span className="section-index">01</span><h2>Semester {activeTerm} 课表</h2></div>
           <div className="planner-actions">
             <button className="export-button" disabled={selectedSections.length === 0} onClick={handleExport}>{exported ? "图片已保存" : "导出本学期课表"}</button>
+            <button className="year-export-button" disabled={yearly.total === 0} onClick={handleYearExport}>{yearExported ? "全年图片已保存" : "导出全年安排"}</button>
+            <button className="reset-button" onClick={restoreCore}>恢复默认 AI Core</button>
             <button className="clear-button" onClick={() => setSelectedByTerm((current) => ({ ...current, [activeTerm]: [] }))}>清空本学期</button>
           </div>
         </div>
@@ -898,7 +878,23 @@ export default function Home() {
           <p>{freeWeekdays >= 4 ? "当前周一至周五至少有 4 个完整无课日。" : "空闲天数只按整天无课计算。"}</p>
         </div>
         <div className="planner-workspace">
-          <QuickCoursePicker courses={courses} selectedSections={selectedSections} onToggleSection={toggleSection} otherTermCodes={otherTermCodes} otherTerm={otherTerm} />
+          <aside className="planner-sidebar">
+            <div className="planner-progress" id="year-progress">
+              <div className="planner-progress-head">
+                <div><span>FULL YEAR / 2026—27</span><b>学分合计</b></div>
+                <strong>{yearly.total}<small>/30</small></strong>
+              </div>
+              <div className="planner-progress-list">
+                {[["AI Core", yearly.ai, 9], ["Business Core", yearly.business, 9], ["Elective", yearly.elective, 12]].map(([label, value, target]) => (
+                  <div className="planner-progress-row" key={label}>
+                    <div><b>{label}</b><span>{value} / {target}</span></div>
+                    <i><span style={{ width: `${Math.min(100, (value / target) * 100)}%` }} /></i>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <QuickCoursePicker courses={courses} selectedSections={selectedSections} onToggleSection={toggleSection} otherTermCodes={otherTermCodes} otherTerm={otherTerm} />
+          </aside>
           <Timetable selectedSections={selectedSections} onRemove={removeSection} />
         </div>
       </section>
