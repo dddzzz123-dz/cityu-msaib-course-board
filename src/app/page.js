@@ -687,7 +687,7 @@ function termCourse(course, term) {
 export default function Home() {
   const [activeTerm, setActiveTerm] = useState("A");
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState("AI Core");
   const [day, setDay] = useState("All");
   const [selectedByTerm, setSelectedByTerm] = useState(DEFAULT_SELECTIONS);
   const [detail, setDetail] = useState(null);
