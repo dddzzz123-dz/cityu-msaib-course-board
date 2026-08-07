@@ -829,7 +829,7 @@ export default function Home() {
       <section className="intro" id="top">
         <div className="intro-title">
           <p>City University of Hong Kong</p>
-          <h1>MSAIB {termMeta.label}<br />课程与课表</h1>
+          <h1>MSAIB 2026/27<br />课程与课表</h1>
         </div>
         <div className="intro-note">
           <p>收录 2026/27 {termMeta.label} 在 Master Class Schedule 中找到、且 Section 限制包含 MSAIB 的课程。</p>
