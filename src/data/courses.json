@@ -2,7 +2,7 @@
   "meta": {
     "programme": "MSc Artificial Intelligence in Business",
     "academicYear": "2026/27",
-    "updated": "2026-08-07",
+    "updated": "2026-08-09",
     "terms": {
       "A": {
         "id": "A",
@@ -326,11 +326,11 @@
       "exam": "有，2小时",
       "cheatsheet": "2025 Sem A学生记录称期末可带一张双面、纯手写A4 cheatsheet；官方仅明确考试禁用GenAI。",
       "workload": "中高：金融概念与数据方法并行，课程作业占60%。",
-      "publicReview": "2025 Sem A学生记录：内容涵盖区块链、Bitcoin、稳定币、Ethereum；有课堂选择题/随机提问，考前发模拟题，教师较好相处。",
+      "publicReview": "两篇学生记录都提到课程前半偏金融科技概念，后半进入投资组合、CAPM、因子模型和回归方法；课堂可能随机提问。项目包含商业分析与投资组合优化，期末形式和可携资料在不同记录中略有差异。",
       "confidence": "官方高；单篇AIB学生记录中",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/EF5560.htm",
       "publicSource": null,
-      "importantNote": "双面手写A4及FENG Guanhao教师信息仅代表2025 Sem A，2026/27需重确认。",
+      "importantNote": "两篇记录均来自过去班次；期末开闭卷、cheatsheet格式及教师安排须以2026/27教学大纲为准。",
       "studentSources": [
         {
           "title": "港城cityu课程体验 aib（sem A）",
@@ -339,6 +339,14 @@
           "url": "https://www.xiaohongshu.com/explore/6947d499000000001b031a7c",
           "summary": "IS5113：纯理论、2025期末闭卷，短题+案例；AC6761：期中/期末闭卷，REA与年报，小组比较两家公司年报；EF5560：Project+pre 30%、Assignment 20%、Participation 10%、期末40%，可带双面纯手写A4 cheatsheet。",
           "caveat": "单一学生的2025班次记录；2026/27规则需重新确认。"
+        },
+        {
+          "title": "港城aib专业选课攻略（semA）",
+          "author": "Itachi",
+          "date": "2026-08-09",
+          "url": "https://www.xiaohongshu.com/explore/6a783b6d00000000210228c4",
+          "summary": "前半讲Web3等概念，后半涉及投资组合优化、CAPM、因子模型和多种回归；两个小组项目分别偏商业分析与量化实践，作者称期末闭卷但可带一张双面cheat sheet。",
+          "caveat": "作者回顾的是过去班次；与另一篇记录在cheatsheet细节上略有差异，2026/27需重新确认。"
         }
       ],
       "prerequisites": "Nil",
@@ -387,12 +395,21 @@
       "exam": "有，3小时",
       "cheatsheet": "官方未说明开卷/闭卷或cheatsheet。",
       "workload": "中高：动手练习、作业和项目合计70%。",
-      "publicReview": "未找到足够可靠的当前课程公开风评。",
-      "confidence": "官方信息高；风评低",
+      "publicReview": "学生记录称课程前半以Excel函数和透视表为主，后半转向Python，AI/LLM内容集中在最后少量课时；无考勤和课堂展示，包含个人作业、小组报告及录制视频，作者认为整体难度不高。",
+      "confidence": "官方信息高；单篇AIB学生记录中",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/MS5215.pdf",
       "publicSource": "https://www.cb.cityu.edu.hk/dao/mscoscm/structure/course/?lang=tc",
       "importantNote": "考试形式和可携资料需等本学期教学大纲。",
-      "studentSources": [],
+      "studentSources": [
+        {
+          "title": "港城aib专业选课攻略（semA）",
+          "author": "Itachi",
+          "date": "2026-08-09",
+          "url": "https://www.xiaohongshu.com/explore/6a783b6d00000000210228c4",
+          "summary": "作者称前半学习Excel、后半学习Python，AI内容较少；有4次个人作业和一个咨询式小组报告，需要录制约15分钟视频，期末开卷。",
+          "caveat": "单一学生对过去班次的回顾；作业数量、考试形式和给分会随学期及教师变化。"
+        }
+      ],
       "prerequisites": "Nil",
       "precursors": "Nil",
       "exclusiveCourse": "Nil",
@@ -502,12 +519,21 @@
       "exam": "无传统期末；可能有上机考核",
       "cheatsheet": "公开往届反馈称上机开卷，但属于历届/教师特定信息，须以本学期规则为准。",
       "workload": "中等至中高：常有周作业；零基础需持续练习，临近期末突击风险高。",
-      "publicReview": "较一致的反馈：对零基础较友好、实用，可为IS6400打基础；上机题时间紧，开卷也来不及现查。",
+      "publicReview": "学生反馈普遍认为课程从Python基础开始，对零基础较友好。新收录的AIB学生记录称无考勤、无需展示，主要完成一个数据分析项目及简短报告；作者认为整体较轻松。",
       "confidence": "官方高；风评中",
       "officialSource": "https://www.cityu.edu.hk/pg/current/course/IS5312.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/MIS/Core_Course/IS5312.html",
       "importantNote": "不同教师的项目、展示与考核细节差异明显。",
-      "studentSources": [],
+      "studentSources": [
+        {
+          "title": "港城aib专业选课攻略（semA）",
+          "author": "Itachi",
+          "date": "2026-08-09",
+          "url": "https://www.xiaohongshu.com/explore/6a783b6d00000000210228c4",
+          "summary": "课程从Python入门讲到控制流、OOP和第三方库；作者称无考勤、无展示，最后完成数据分析项目与简短报告，过去班次考试为开卷。",
+          "caveat": "单一学生对过去班次的回顾；当前官方考核结构与该记录不完全相同，应以2026/27教学大纲为准。"
+        }
+      ],
       "prerequisites": "Nil",
       "precursors": "Nil",
       "exclusiveCourse": "Nil",
@@ -871,7 +897,7 @@
       "exam": "有，2小时",
       "cheatsheet": "公开往届反馈多称开卷；官方当前页面未确认，不能视为保证。",
       "workload": "中高：理论文本多，小组项目文件量和协作成本较高。",
-      "publicReview": "反馈分化：知识体系对PM/咨询有用，但讲授节奏快、内容密；项目不算技术难，却很耗时间，宜尽早推进。",
+      "publicReview": "学生反馈认为课程能学到项目管理框架，但内容密、协作任务重。新收录记录提到周期性随堂测试、贯穿学期的小组项目、展示及问答，期末虽为开卷仍可能时间紧，整体难度偏高。",
       "confidence": "官方高；风评中",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS5540.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/FIT/Core_Course/IS5540.html",
@@ -884,6 +910,14 @@
           "url": "https://avalonc.github.io/MScBIS/FIT/Core_Course/IS5540.html",
           "summary": "汇总多届学生对PMBOK内容、课堂节奏、小组项目、点名和开卷期末的记录。",
           "caveat": "页面明确提到A/B学期教师不同，体验和考核细节可能随教师变化。"
+        },
+        {
+          "title": "港城aib专业选课攻略（semA）",
+          "author": "Itachi",
+          "date": "2026-08-09",
+          "url": "https://www.xiaohongshu.com/explore/6a783b6d00000000210228c4",
+          "summary": "作者提到课程使用Jira和Project，约每三周有一次选择题测试；小组项目分阶段提交并最终整合报告，需要展示和QA，过去班次期末开卷但题量较大。",
+          "caveat": "单一学生对过去班次的回顾；点名、测试频率、AI检测和考试形式可能随教师与学期变化。"
         }
       ],
       "prerequisites": "Nil",
