@@ -2,7 +2,7 @@
   "meta": {
     "programme": "MSc Artificial Intelligence in Business",
     "academicYear": "2026/27",
-    "updated": "2026-08-09",
+    "updated": "2026-08-10",
     "terms": {
       "A": {
         "id": "A",
@@ -82,8 +82,8 @@
       "exam": "有，2小时",
       "cheatsheet": "官方未说明；2025 Sem A小红书学生记录称期末为纯闭卷。",
       "workload": "中等：阅读、案例讨论和小组项目占比高。",
-      "publicReview": "2025 Sem A学生记录：偏纯理论，教师英文清晰但讲授较发散；期末含短题与案例分析，小组作业从主题池中选题。",
-      "confidence": "官方高；单篇AIB学生记录中",
+      "publicReview": "两篇AIB学生记录均称课程以理论和案例为主，基本不考勤；主要考核是小组项目和期末笔试。其中一篇补充教师英文清晰但讲授较发散，期末包含短题与案例分析。",
+      "confidence": "官方高；两篇AIB学生记录中",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS5113.htm",
       "publicSource": null,
       "importantNote": "闭卷与题型来自2025 Sem A单篇记录；以2026/27 Canvas assessment brief为准。",
@@ -95,6 +95,14 @@
           "url": "https://www.xiaohongshu.com/explore/6947d499000000001b031a7c",
           "summary": "IS5113：纯理论、2025期末闭卷，短题+案例；AC6761：期中/期末闭卷，REA与年报，小组比较两家公司年报；EF5560：Project+pre 30%、Assignment 20%、Participation 10%、期末40%，可带双面纯手写A4 cheatsheet。",
           "caveat": "单一学生的2025班次记录；2026/27规则需重新确认。"
+        },
+        {
+          "title": "CityU🇭🇰AIB选课测评-SemA",
+          "author": "米妮妙妙屋",
+          "date": "2026-08-10",
+          "url": "https://www.xiaohongshu.com/explore/6a79269500000000250111c8",
+          "summary": "作者称课程基本为纯理论、不考勤；记录的考核包括小组项目40%和期末考试50%。",
+          "caveat": "单一学生对过去班次的简要回顾；未列出的10%考核及期末形式应以2026/27 Canvas为准。"
         }
       ],
       "prerequisites": "Nil",
@@ -265,8 +273,8 @@
       "exam": "有，3小时",
       "cheatsheet": "官方未说明；2025 Sem A小红书学生记录称期中、期末均为闭卷。",
       "workload": "中高：3小时考试，且包含论述与案例题。",
-      "publicReview": "2025 Sem A学生记录：会计/经济背景较易上手，涉及REA model、年报；小组比较两家公司年报并作约30分钟展示，教师英文清晰、给分评价较好。",
-      "confidence": "官方高；单篇AIB学生记录中",
+      "publicReview": "两篇AIB学生记录均提到期中和期末为闭卷，具有会计背景会更容易上手；课程涉及REA model和年报分析，小组项目可能需要较长展示。新收录记录另称课程有考勤。",
+      "confidence": "官方高；两篇AIB学生记录中",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/AC6761.htm",
       "publicSource": null,
       "importantNote": "闭卷、展示与给分评价仅代表2025 Sem A班次；子项权重等Canvas确认。",
@@ -278,6 +286,14 @@
           "url": "https://www.xiaohongshu.com/explore/6947d499000000001b031a7c",
           "summary": "IS5113：纯理论、2025期末闭卷，短题+案例；AC6761：期中/期末闭卷，REA与年报，小组比较两家公司年报；EF5560：Project+pre 30%、Assignment 20%、Participation 10%、期末40%，可带双面纯手写A4 cheatsheet。",
           "caveat": "单一学生的2025班次记录；2026/27规则需重新确认。"
+        },
+        {
+          "title": "CityU🇭🇰AIB选课测评-SemA",
+          "author": "米妮妙妙屋",
+          "date": "2026-08-10",
+          "url": "https://www.xiaohongshu.com/explore/6a79269500000000250111c8",
+          "summary": "作者有会计本科背景，称课程有考勤，过去班次设置闭卷期中和期末；记录的权重为期中20%、期末50%、小组项目20%。",
+          "caveat": "单一学生对过去班次的简要回顾；考勤与剩余10%考核应以2026/27 Canvas为准。"
         }
       ],
       "prerequisites": "Nil",
@@ -326,8 +342,8 @@
       "exam": "有，2小时",
       "cheatsheet": "2025 Sem A学生记录称期末可带一张双面、纯手写A4 cheatsheet；官方仅明确考试禁用GenAI。",
       "workload": "中高：金融概念与数据方法并行，课程作业占60%。",
-      "publicReview": "两篇学生记录都提到课程前半偏金融科技概念，后半进入投资组合、CAPM、因子模型和回归方法；课堂可能随机提问。项目包含商业分析与投资组合优化，期末形式和可携资料在不同记录中略有差异。",
-      "confidence": "官方高；单篇AIB学生记录中",
+      "publicReview": "多篇学生记录都提到课程前半偏金融科技概念，后半进入投资组合、CAPM、因子模型和回归方法；内容对部分同学较抽象，课堂可能随机提问。项目包含商业分析与投资组合优化，往届期末可携一张cheatsheet。",
+      "confidence": "官方高；三篇AIB学生记录中",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/EF5560.htm",
       "publicSource": null,
       "importantNote": "两篇记录均来自过去班次；期末开闭卷、cheatsheet格式及教师安排须以2026/27教学大纲为准。",
@@ -347,6 +363,14 @@
           "url": "https://www.xiaohongshu.com/explore/6a783b6d00000000210228c4",
           "summary": "前半讲Web3等概念，后半涉及投资组合优化、CAPM、因子模型和多种回归；两个小组项目分别偏商业分析与量化实践，作者称期末闭卷但可带一张双面cheat sheet。",
           "caveat": "作者回顾的是过去班次；与另一篇记录在cheatsheet细节上略有差异，2026/27需重新确认。"
+        },
+        {
+          "title": "CityU🇭🇰AIB选课测评-SemA",
+          "author": "米妮妙妙屋",
+          "date": "2026-08-10",
+          "url": "https://www.xiaohongshu.com/explore/6a79269500000000250111c8",
+          "summary": "作者认为Fintech内容较抽象、理解难度偏高，但期末不算难；不考勤但会随机提问，往届期末可带一张cheatsheet。",
+          "caveat": "单一学生对过去班次的简要回顾；考核权重未完整列出，2026/27安排需重新确认。"
         }
       ],
       "prerequisites": "Nil",
@@ -1057,7 +1081,7 @@
       "exam": "有，2小时",
       "cheatsheet": "往届多个班次反馈称开卷；官方未确认当前规则。",
       "workload": "中等：常有课堂quiz/tutorial与小组项目，需跟上软件操作。",
-      "publicReview": "原帖记录称期末题量超出预期，考到方法选择和模型评估指标；同时提到教师讲解和课堂体验较好。",
+      "publicReview": "两篇记录都认可教师讲解和课堂体验。新收录的AIB学生记录称老师会细讲SAS Enterprise Miner操作并提供tutorial，每节课后有作业、下节课前有quiz；有纸质考勤和小组项目，往届期末为2小时开卷。",
       "confidence": "官方高；风评中",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS5740.pdf",
       "publicSource": "https://avalonc.github.io/MScBIS/FIT/Core_Course/IS5740.html",
@@ -1070,6 +1094,14 @@
           "url": "https://www.xiaohongshu.com/explore/693adada0000000019026b03",
           "summary": "回忆包含10道选择题与公司市场分析案例；需判断association rule、linear/logit、clustering等方法，并选择RMSE、misclassification等评估指标；评论称题量超预期。",
           "caveat": "考后回忆可能不完整；不得用于传播原题或推断2026/27考试。"
+        },
+        {
+          "title": "CityU🇭🇰AIB选课测评-SemA",
+          "author": "米妮妙妙屋",
+          "date": "2026-08-10",
+          "url": "https://www.xiaohongshu.com/explore/6a79269500000000250111c8",
+          "summary": "作者称课程对无coding基础较友好，主要使用SAS Enterprise Miner；每课后有作业、下节课前有quiz，采用纸质考勤，过去班次期末为2小时开卷。",
+          "caveat": "单一学生对过去班次的回顾；原帖列出的考核分项合计不足100%，应以2026/27 Canvas为准。"
         }
       ],
       "prerequisites": "Nil",
@@ -1242,7 +1274,7 @@
       "exam": "无",
       "cheatsheet": "当前无期末考试；网上“开卷/手写R代码”反馈来自旧课程版本，已不适用。",
       "workload": "中等：每周lab/作业和两个项目；无R基础者前期需额外时间。",
-      "publicReview": "该原帖给出4星：课程主要学习Tableau，也涉及R和Python；教师认真、给分友好，但作者认为内容深度一般。",
+      "publicReview": "两篇学生记录都提到课程以Tableau为主，也会使用R；课堂通常由lecture和exercise组成。评价普遍认为教师友善、给分较友好、任务要求不算高，当前版本以个人项目、lab exercise和小组项目持续评估，无期末考试。",
       "confidence": "官方高；风评中",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS6335.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/MIS/MIS_Elective/IS6335.html",
@@ -1255,6 +1287,14 @@
           "url": "https://www.xiaohongshu.com/explore/6a55f2b9000000002100bacd",
           "summary": "个人星级：IS6620 5星、IS6400 5星、IS6941 4星、IS6335 4星、IS5413 2星、IS5940 1星、IS6200 1星；并解释各课工具、实用性和学习体验。",
           "caveat": "作者自述为文转码零基础；跨Sem A/Sem B，且部分课程不在当前MSAIB可选范围。"
+        },
+        {
+          "title": "CityU🇭🇰AIB选课测评-SemA",
+          "author": "米妮妙妙屋",
+          "date": "2026-08-10",
+          "url": "https://www.xiaohongshu.com/explore/6a79269500000000250111c8",
+          "summary": "作者称课程主要学习Tableau和R，课堂包含lecture与exercise；不考勤、无期末，课堂作业要求不高，教师友善且给分较友好。",
+          "caveat": "单一学生对过去班次的回顾；原帖列出的项目权重合计90%，剩余部分以2026/27 Canvas为准。"
         }
       ],
       "prerequisites": "Nil",
