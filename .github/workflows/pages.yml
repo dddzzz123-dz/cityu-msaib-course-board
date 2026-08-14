@@ -27,6 +27,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm data:validate
       - run: pnpm build:pages
         env:
           GITHUB_PAGES: "true"

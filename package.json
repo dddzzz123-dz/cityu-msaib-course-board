@@ -7,6 +7,8 @@
     "dev": "vinext dev",
     "build": "vinext build && node scripts/prepare-hosting.mjs",
     "build:pages": "next build",
+    "data:build": "python scripts/build_course_data.py && node scripts/build_multi_term_data.mjs && pnpm data:validate",
+    "data:validate": "node scripts/validate-course-data.mjs",
     "start": "vinext start",
     "lint": "eslint ."
   },

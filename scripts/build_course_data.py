@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 import openpyxl
@@ -114,7 +115,7 @@ payload = {
     "meta": {
         "programme": "MSc Artificial Intelligence in Business",
         "term": "Semester A 2026/27",
-        "updated": "2026-07-29",
+        "updated": date.today().isoformat(),
         "courseCount": len(courses),
         "sectionCount": sum(len(course["sections"]) for course in courses),
         "requirements": {

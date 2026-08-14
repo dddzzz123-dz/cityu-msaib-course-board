@@ -7,7 +7,8 @@ const DAY_NAMES = { M: "周一", T: "周二", W: "周三", R: "周四", F: "周�
 const DAYS = ["M", "T", "W", "R", "F", "S"];
 const CATEGORY_LABEL = { "AI Core": "AI Core", "Business Core": "Business Core", Elective: "Elective" };
 const CATEGORY_CLASS = { "AI Core": "ai", "Business Core": "business", Elective: "elective" };
-const DEFAULT_SELECTIONS = { A: ["14029", "15313"], B: ["13421"] };
+const DEFAULT_SELECTIONS = data.meta.defaultSelections;
+const REQUIREMENTS = data.meta.requirements;
 const TERM_ORDER = ["A", "B"];
 const EXTRA_SOURCES = [
   {
@@ -187,7 +188,7 @@ function exportTimetableImage(selectedSections, selectedCredits, term) {
   ctx.fillText(shortenText(ctx, untimedText, width - 120), 60, 1180);
   ctx.fillStyle = "#555555";
   ctx.font = '500 16px "Microsoft YaHei", sans-serif';
-  ctx.fillText("课程时间来自 CityU Master Class Schedule · 数据更新 2026-08-07", 60, 1225);
+  ctx.fillText(`课程时间来自 CityU Master Class Schedule · 数据更新 ${data.meta.updated}`, 60, 1225);
 
   return new Promise((resolve) => {
     canvas.toBlob((blob) => {
@@ -297,7 +298,12 @@ function exportYearPlanImage(selectionsByTerm, yearly) {
   ctx.font = '700 22px "Cascadia Mono", monospace';
   ctx.fillText("2026 / 27 · SEMESTER A + B", 60, 126);
 
-  const metrics = [["总学分", yearly.total, 30], ["AI Core", yearly.ai, 9], ["Business Core", yearly.business, 9], ["Elective", yearly.elective, 12]];
+  const metrics = [
+    ["总学分", yearly.total, REQUIREMENTS.totalCredits],
+    ["AI Core", yearly.ai, REQUIREMENTS.aiCore.credits],
+    ["Business Core", yearly.business, REQUIREMENTS.businessCore.credits],
+    ["Elective", yearly.elective, REQUIREMENTS.electives.credits],
+  ];
   metrics.forEach(([label, value, target], index) => {
     const cardX = 60 + index * 420;
     ctx.fillStyle = index === 0 ? "#baf43c" : "#ffffff";
@@ -316,7 +322,7 @@ function exportYearPlanImage(selectionsByTerm, yearly) {
   drawYearTerm(ctx, selectionsByTerm.B, "B", 60, 920, 1680, 520);
   ctx.fillStyle = "#555555";
   ctx.font = '500 16px "Microsoft YaHei", sans-serif';
-  ctx.fillText("课程时间来自 CityU Master Class Schedule · 数据更新 2026-08-07", 60, 1490);
+  ctx.fillText(`课程时间来自 CityU Master Class Schedule · 数据更新 ${data.meta.updated}`, 60, 1490);
 
   return new Promise((resolve) => {
     canvas.toBlob((blob) => {
@@ -826,7 +832,7 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#top"><b>MSAIB</b><span>26{activeTerm}</span></a>
         <nav><a href="#planner">课表</a><a href="#year-progress">全年</a><a href="#courses">课程</a><a href="#feedback">评价</a><a href="#sources">资料来源</a></nav>
-        <span className="update-chip">更新 2026-08-07</span>
+        <span className="update-chip">更新 {data.meta.updated}</span>
       </header>
 
       <section className="intro" id="top">
@@ -843,10 +849,10 @@ export default function Home() {
       </section>
 
       <section className="programme-strip">
-        <div><b>毕业要求</b><span>30 credits</span></div>
-        <div><b>AI Core</b><span>9 credits · 三门全修</span></div>
-        <div><b>Business Core</b><span>9 credits · 六选三</span></div>
-        <div><b>Electives</b><span>12 credits · 选四门</span></div>
+        <div><b>毕业要求</b><span>{REQUIREMENTS.totalCredits} credits</span></div>
+        <div><b>AI Core</b><span>{REQUIREMENTS.aiCore.credits} credits · 三门全修</span></div>
+        <div><b>Business Core</b><span>{REQUIREMENTS.businessCore.credits} credits · 六选三</span></div>
+        <div><b>Electives</b><span>{REQUIREMENTS.electives.credits} credits · 选四门</span></div>
       </section>
 
       <section className="planner-section" id="planner">
@@ -882,10 +888,10 @@ export default function Home() {
             <div className="planner-progress" id="year-progress">
               <div className="planner-progress-head">
                 <div><span>FULL YEAR / 2026—27</span><b>学分合计</b></div>
-                <strong>{yearly.total}<small>/30</small></strong>
+                <strong>{yearly.total}<small>/{REQUIREMENTS.totalCredits}</small></strong>
               </div>
               <div className="planner-progress-list">
-                {[["AI Core", yearly.ai, 9], ["Business Core", yearly.business, 9], ["Elective", yearly.elective, 12]].map(([label, value, target]) => (
+                {[["AI Core", yearly.ai, REQUIREMENTS.aiCore.credits], ["Business Core", yearly.business, REQUIREMENTS.businessCore.credits], ["Elective", yearly.elective, REQUIREMENTS.electives.credits]].map(([label, value, target]) => (
                   <div className="planner-progress-row" key={label}>
                     <div><b>{label}</b><span>{value} / {target}</span></div>
                     <i><span style={{ width: `${Math.min(100, (value / target) * 100)}%` }} /></i>

@@ -1,13 +1,24 @@
 # CityU MSAIB 选课板
 
-CityU MSc Artificial Intelligence in Business 2026/27 Semester A 的静态课程资料与可视化排课工具。
+CityU MSc Artificial Intelligence in Business 2026/27 Semester A、B 的静态课程资料与可视化排课工具。
 
 ## 本地运行
 
 ```bash
-python scripts/build_course_data.py
 pnpm install
 pnpm dev
+```
+
+更新课程数据时必须使用完整的数据构建入口，避免只生成 Semester A：
+
+```bash
+pnpm data:build
+```
+
+只检查现有数据而不重建时运行：
+
+```bash
+pnpm data:validate
 ```
 
 生产构建使用 Vinext，产物位于 `dist/`，可直接用于 Sites 部署。

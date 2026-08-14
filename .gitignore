@@ -1,5 +1,8 @@
 .next
+.vinext
 node_modules
 dist
 out
+output
+outputs
 *.log

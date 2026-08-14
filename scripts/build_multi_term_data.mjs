@@ -4,6 +4,31 @@ const currentPath = new URL("../src/data/courses.json", import.meta.url);
 const semBPath = new URL("../../data/cityu_msaib_sem_b_parsed.json", import.meta.url);
 const current = JSON.parse(await fs.readFile(currentPath, "utf8"));
 const semBRows = JSON.parse(await fs.readFile(semBPath, "utf8"));
+const buildDate = new Date().toISOString().slice(0, 10);
+
+const OFFICIAL_SOURCES = {
+  IS5113: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5113.htm",
+  IS5542: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5542.htm",
+  AC6761: "https://www.cityu.edu.hk/catalogue/pg/202627/course/AC6761.htm",
+  EF5560: "https://www.cityu.edu.hk/catalogue/pg/202627/course/EF5560.htm",
+  MS5215: "https://www.cityu.edu.hk/catalogue/pg/202627/course/MS5215.pdf",
+  IS5312: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5312.htm",
+  IS5411: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5411.htm",
+  IS5413: "https://www.cityu.edu.hk/pg/202627/course/IS5413.pdf",
+  IS5540: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5540.htm",
+  IS5740: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5740.pdf",
+  IS5940: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5940.htm",
+  IS6335: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6335.htm",
+  IS6400: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6400.htm",
+  IS6912: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6912.htm",
+  IS6423: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6423.htm",
+  IS6620: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6620.htm",
+  IS6640: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6640.htm",
+  IS6941: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6941.htm",
+  MGT6310: "https://www.cityu.edu.hk/catalogue/pg/202627/course/MGT6310.htm",
+  MKT6614: "https://www.cityu.edu.hk/catalogue/pg/202627/course/MKT6614.htm",
+  MS6219: "https://www.cityu.edu.hk/catalogue/pg/202627/course/MS6219.htm",
+};
 
 const CATEGORY = {
   IS5113: "AI Core", IS5542: "AI Core", IS6423: "AI Core",
@@ -191,7 +216,7 @@ const courses = allCodes.map((code) => {
     workload: info.workload || "待更多课程反馈。",
     publicReview: info.publicReview || "暂未找到相关帖子。",
     confidence: info.confidence || "官方开课信息已核对；公开评价待补充",
-    officialSource: info.officialSource || "",
+    officialSource: OFFICIAL_SOURCES[code] || info.officialSource || "",
     publicSource: info.publicSource || null,
     importantNote: info.importantNote || "课程安排与考核可能调整，以本学期 Canvas 为准。",
     studentSources: info.studentSources || [],
@@ -231,7 +256,7 @@ const payload = {
   meta: {
     programme: "MSc Artificial Intelligence in Business",
     academicYear: "2026/27",
-    updated: "2026-08-07",
+    updated: buildDate,
     terms: {
       A: { id: "A", label: "Semester A", fullLabel: "Semester A 2026/27", code: "202609", ...termStats("A") },
       B: { id: "B", label: "Semester B", fullLabel: "Semester B 2026/27", code: "202702", ...termStats("B") },
@@ -242,6 +267,7 @@ const payload = {
       businessCore: { credits: 9, courses: ["EF5560", "AC6761", "MKT6614", "MGT6310", "MS5215", "MS6219"] },
       electives: { credits: 12 },
     },
+    defaultSelections: { A: ["14029", "15313"], B: ["13421"] },
     unavailable: {
       B: [{ code: "EF5560", reason: "AIMS 有开课记录，但本学期公布的 Section 均未标注 MSAIB。" }],
     },

@@ -46,6 +46,15 @@
         "credits": 12
       }
     },
+    "defaultSelections": {
+      "A": [
+        "14029",
+        "15313"
+      ],
+      "B": [
+        "13421"
+      ]
+    },
     "unavailable": {
       "B": [
         {
@@ -84,7 +93,7 @@
       "workload": "中等：阅读、案例讨论和小组项目占比高。",
       "publicReview": "两篇AIB学生记录均称课程以理论和案例为主，基本不考勤；主要考核是小组项目和期末笔试。其中一篇补充教师英文清晰但讲授较发散，期末包含短题与案例分析。",
       "confidence": "官方高；两篇AIB学生记录中",
-      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS5113.htm",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5113.htm",
       "publicSource": null,
       "importantNote": "闭卷与题型来自2025 Sem A单篇记录；以2026/27 Canvas assessment brief为准。",
       "studentSources": [
@@ -275,7 +284,7 @@
       "workload": "中高：3小时考试，且包含论述与案例题。",
       "publicReview": "两篇AIB学生记录均提到期中和期末为闭卷，具有会计背景会更容易上手；课程涉及REA model和年报分析，小组项目可能需要较长展示。新收录记录另称课程有考勤。",
       "confidence": "官方高；两篇AIB学生记录中",
-      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/AC6761.htm",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/AC6761.htm",
       "publicSource": null,
       "importantNote": "闭卷、展示与给分评价仅代表2025 Sem A班次；子项权重等Canvas确认。",
       "studentSources": [
@@ -344,7 +353,7 @@
       "workload": "中高：金融概念与数据方法并行，课程作业占60%。",
       "publicReview": "多篇学生记录都提到课程前半偏金融科技概念，后半进入投资组合、CAPM、因子模型和回归方法；内容对部分同学较抽象，课堂可能随机提问。项目包含商业分析与投资组合优化，往届期末可携一张cheatsheet。",
       "confidence": "官方高；三篇AIB学生记录中",
-      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/EF5560.htm",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/EF5560.htm",
       "publicSource": null,
       "importantNote": "两篇记录均来自过去班次；期末开闭卷、cheatsheet格式及教师安排须以2026/27教学大纲为准。",
       "studentSources": [
@@ -421,7 +430,7 @@
       "workload": "中高：动手练习、作业和项目合计70%。",
       "publicReview": "学生记录称课程前半以Excel函数和透视表为主，后半转向Python，AI/LLM内容集中在最后少量课时；无考勤和课堂展示，包含个人作业、小组报告及录制视频，作者认为整体难度不高。",
       "confidence": "官方信息高；单篇AIB学生记录中",
-      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/MS5215.pdf",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/MS5215.pdf",
       "publicSource": "https://www.cb.cityu.edu.hk/dao/mscoscm/structure/course/?lang=tc",
       "importantNote": "考试形式和可携资料需等本学期教学大纲。",
       "studentSources": [
@@ -545,7 +554,7 @@
       "workload": "中等至中高：常有周作业；零基础需持续练习，临近期末突击风险高。",
       "publicReview": "学生反馈普遍认为课程从Python基础开始，对零基础较友好。新收录的AIB学生记录称无考勤、无需展示，主要完成一个数据分析项目及简短报告；作者认为整体较轻松。",
       "confidence": "官方高；风评中",
-      "officialSource": "https://www.cityu.edu.hk/pg/current/course/IS5312.htm",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5312.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/MIS/Core_Course/IS5312.html",
       "importantNote": "不同教师的项目、展示与考核细节差异明显。",
       "studentSources": [
@@ -648,7 +657,7 @@
       "workload": "中高：图表和项目细节多，概念与案例应用并重。",
       "publicReview": "公开反馈普遍认为实用但偏难，文科/无系统设计背景前期较吃力；项目质量对总评影响明显。",
       "confidence": "官方高；风评中",
-      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202425/course/IS5411.htm",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5411.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/MIS/Core_Course/IS5411.html",
       "importantNote": "官方页面为近年课程版本；2026/27最终安排仍以Canvas为准。",
       "studentSources": [],
@@ -805,7 +814,7 @@
       "workload": "中高：期末占70%；项目与考试都要求ER图、关系模式和SQL。",
       "publicReview": "评价存在差异：小红书原帖认为SQL部分偏浅、对求职面试帮助有限；BIS Navigator历届记录则认为ER建模、关系模式和基础SQL较实用，小组项目会完整设计并实现一个数据库。",
       "confidence": "官方高；考试资料中",
-      "officialSource": "https://www.cityu.edu.hk/pg/202526/course/IS5413.pdf",
+      "officialSource": "https://www.cityu.edu.hk/pg/202627/course/IS5413.pdf",
       "publicSource": "https://avalonc.github.io/MScBIS/MIS/Core_Course/IS5413.html",
       "importantNote": "开闭卷规则存在跨年份变化，首课必须确认。",
       "studentSources": [
@@ -923,7 +932,7 @@
       "workload": "中高：理论文本多，小组项目文件量和协作成本较高。",
       "publicReview": "学生反馈认为课程能学到项目管理框架，但内容密、协作任务重。新收录记录提到周期性随堂测试、贯穿学期的小组项目、展示及问答，期末虽为开卷仍可能时间紧，整体难度偏高。",
       "confidence": "官方高；风评中",
-      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS5540.htm",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5540.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/FIT/Core_Course/IS5540.html",
       "importantNote": "教师差异对体验和考核细节影响较大。",
       "studentSources": [
@@ -1083,7 +1092,7 @@
       "workload": "中等：常有课堂quiz/tutorial与小组项目，需跟上软件操作。",
       "publicReview": "两篇记录都认可教师讲解和课堂体验。新收录的AIB学生记录称老师会细讲SAS Enterprise Miner操作并提供tutorial，每节课后有作业、下节课前有quiz；有纸质考勤和小组项目，往届期末为2小时开卷。",
       "confidence": "官方高；风评中",
-      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS5740.pdf",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5740.pdf",
       "publicSource": "https://avalonc.github.io/MScBIS/FIT/Core_Course/IS5740.html",
       "importantNote": "不要把往届SAS/开卷安排当作2026/27固定规则。",
       "studentSources": [
@@ -1194,7 +1203,7 @@
       "workload": "中等：以阅读、案例、讨论、作业和小组商业计划为主。",
       "publicReview": "该原帖给出1星，主要提到中期任务安排，以及按测试结果强制组队带来的较差体验。",
       "confidence": "官方高；风评中低",
-      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS5940.htm",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5940.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/elective/IS5/IS5940.html",
       "importantNote": "当前已改为100%持续评估；旧版“开卷期末40%”已过时。",
       "studentSources": [
@@ -1276,7 +1285,7 @@
       "workload": "中等：每周lab/作业和两个项目；无R基础者前期需额外时间。",
       "publicReview": "两篇学生记录都提到课程以Tableau为主，也会使用R；课堂通常由lecture和exercise组成。评价普遍认为教师友善、给分较友好、任务要求不算高，当前版本以个人项目、lab exercise和小组项目持续评估，无期末考试。",
       "confidence": "官方高；风评中",
-      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS6335.htm",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6335.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/MIS/MIS_Elective/IS6335.html",
       "importantNote": "搜索到的旧考试资料与当前100% CA结构冲突，已降权处理。",
       "studentSources": [
@@ -1540,7 +1549,7 @@
       "workload": "高且自主：无固定课堂，需主动找导师、定题、定期汇报并完成成果。",
       "publicReview": "旧6学分版本反馈称类似毕业项目，适合有明确方向且自我管理强的学生；导师匹配非常关键。",
       "confidence": "AIMS学分高；考核适配性低",
-      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202526/course/IS6912.htm",
+      "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6912.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/elective/IS6/IS6912.html",
       "importantNote": "关键差异：MSAIB 2026/27 AIMS记录为3学分（CRN 10668）；必须向项目办/Canvas确认专属考核与周期。",
       "studentSources": [
