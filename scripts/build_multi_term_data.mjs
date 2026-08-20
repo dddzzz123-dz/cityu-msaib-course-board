@@ -46,6 +46,33 @@ const sharedReview = {
   caveat: "跨 Semester A / B 的个人体验；不同教师和学期的考核可能变化。",
 };
 
+const latestAibGraduateReviews = {
+  IS5540: {
+    publicReview: "不同记录对课程体验的描述有差异。一篇提到周期性随堂测试、贯穿学期的小组项目、展示及问答，期末虽为开卷仍可能时间紧；新帖作者来自市场营销背景，认为课程不依赖复杂代码，重点是项目规划、质量、风险和落地，内容较容易理解且具有实用性。",
+    confidence: "官方高；多篇学生记录",
+    source: {
+      title: "🇭🇰CityU AIB 1年硕毕业课程复盘",
+      author: "杰瑞森",
+      date: "2026-08-19",
+      url: "https://www.xiaohongshu.com/explore/6a8520df0000000027023ce7",
+      summary: "作者以市场营销、零编程背景回顾，认为课程不堆复杂代码和算法，侧重AI商业项目的规划、质量控制、风险规避与落地执行；个人感受是容易理解、期末压力较小，内容可用于校园项目和工作。",
+      caveat: "单一毕业生的个人回顾，未说明具体教师、修读学期和考核结构；难度与压力感受可能因背景和班次而异。",
+    },
+  },
+  IS6423: {
+    publicReview: "新收录的AIB毕业生回顾称，课程对零编程、商科背景较友好，重点不是底层算法，而是把AI工具用于营销、用户运营和商业决策等场景；作者将其视为AI与编程入门，并认为内容具有实用性。",
+    confidence: "官方开课信息已核对；单篇AIB毕业生记录",
+    source: {
+      title: "🇭🇰CityU AIB 1年硕毕业课程复盘",
+      author: "杰瑞森",
+      date: "2026-08-19",
+      url: "https://www.xiaohongshu.com/explore/6a8520df0000000027023ce7",
+      summary: "作者以市场营销、零编程背景回顾，认为课程适合作为AI和编程入门，重点是把AI工具与商业思维结合，并用于营销、用户运营和商业决策等场景。",
+      caveat: "单一毕业生的个人回顾，未说明具体教师、修读学期、代码深度和考核结构；实际体验以本学期教学安排为准。",
+    },
+  },
+};
+
 const extra = {
   IS6423: {
     title: "Artificial Intelligence for Business Applications",
@@ -195,11 +222,17 @@ for (const row of semBEligible) {
 
 const semAByCode = new Map(current.courses.map((course) => [course.code, course]));
 const allCodes = [...new Set([...semAByCode.keys(), ...semBByCode.keys()])];
+const mergeStudentSources = (sources, extraSource) => {
+  const byUrl = new Map((sources || []).map((source) => [source.url, source]));
+  if (extraSource?.url) byUrl.set(extraSource.url, extraSource);
+  return [...byUrl.values()];
+};
 const courses = allCodes.map((code) => {
   const old = semAByCode.get(code);
   const sampleB = semBByCode.get(code)?.[0];
   const info = old || extra[code] || {};
   const oldASections = old?.offerings?.A?.sections || old?.sections;
+  const latestReview = latestAibGraduateReviews[code];
   const combinedRequirement = sampleB?.["Prerequisites / Precursors"] || old?.prerequisites || oldASections?.[0]?.prerequisites || "Nil";
   const requirement = requirementOverride[code] || { prerequisites: combinedRequirement, precursors: "Nil" };
   const base = {
@@ -214,12 +247,12 @@ const courses = allCodes.map((code) => {
     exam: info.exam || "待本学期确认",
     cheatsheet: info.cheatsheet || "待本学期确认",
     workload: info.workload || "待更多课程反馈。",
-    publicReview: info.publicReview || "暂未找到相关帖子。",
-    confidence: info.confidence || "官方开课信息已核对；公开评价待补充",
+    publicReview: latestReview?.publicReview || info.publicReview || "暂未找到相关帖子。",
+    confidence: latestReview?.confidence || info.confidence || "官方开课信息已核对；公开评价待补充",
     officialSource: OFFICIAL_SOURCES[code] || info.officialSource || "",
     publicSource: info.publicSource || null,
     importantNote: info.importantNote || "课程安排与考核可能调整，以本学期 Canvas 为准。",
-    studentSources: info.studentSources || [],
+    studentSources: mergeStudentSources(info.studentSources, latestReview?.source),
     prerequisites: requirement.prerequisites,
     precursors: requirement.precursors,
     exclusiveCourse: sampleB?.["Exclusive Course"] || old?.exclusiveCourse || oldASections?.[0]?.exclusiveCourse || "Nil",

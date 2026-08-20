@@ -2,7 +2,7 @@
   "meta": {
     "programme": "MSc Artificial Intelligence in Business",
     "academicYear": "2026/27",
-    "updated": "2026-08-10",
+    "updated": "2026-08-20",
     "terms": {
       "A": {
         "id": "A",
@@ -930,7 +930,7 @@
       "exam": "有，2小时",
       "cheatsheet": "公开往届反馈多称开卷；官方当前页面未确认，不能视为保证。",
       "workload": "中高：理论文本多，小组项目文件量和协作成本较高。",
-      "publicReview": "学生反馈认为课程能学到项目管理框架，但内容密、协作任务重。新收录记录提到周期性随堂测试、贯穿学期的小组项目、展示及问答，期末虽为开卷仍可能时间紧，整体难度偏高。",
+      "publicReview": "不同记录对课程体验的描述有差异。一篇提到周期性随堂测试、贯穿学期的小组项目、展示及问答，期末虽为开卷仍可能时间紧；新帖作者来自市场营销背景，认为课程不依赖复杂代码，重点是项目规划、质量、风险和落地，内容较容易理解且具有实用性。",
       "confidence": "官方高；风评中",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5540.htm",
       "publicSource": "https://avalonc.github.io/MScBIS/FIT/Core_Course/IS5540.html",
@@ -951,6 +951,14 @@
           "url": "https://www.xiaohongshu.com/explore/6a783b6d00000000210228c4",
           "summary": "作者提到课程使用Jira和Project，约每三周有一次选择题测试；小组项目分阶段提交并最终整合报告，需要展示和QA，过去班次期末开卷但题量较大。",
           "caveat": "单一学生对过去班次的回顾；点名、测试频率、AI检测和考试形式可能随教师与学期变化。"
+        },
+        {
+          "title": "🇭🇰CityU AIB 1年硕毕业课程复盘",
+          "author": "杰瑞森",
+          "date": "2026-08-19",
+          "url": "https://www.xiaohongshu.com/explore/6a8520df0000000027023ce7",
+          "summary": "作者以市场营销、零编程背景回顾，认为课程不堆复杂代码和算法，侧重AI商业项目的规划、质量控制、风险规避与落地执行；个人感受是容易理解、期末压力较小，内容可用于校园项目和工作。",
+          "caveat": "单一毕业生的个人回顾，未说明具体教师、修读学期和考核结构；难度与压力感受可能因背景和班次而异。"
         }
       ],
       "prerequisites": "Nil",
@@ -1636,12 +1644,21 @@
       "exam": "有，2 小时",
       "cheatsheet": "本学期资料尚未确认；不要默认可以携带 cheatsheet。",
       "workload": "中高：理论、案例和实践并重。",
-      "publicReview": "暂未找到相关帖子。",
-      "confidence": "官方开课信息已核对；公开评价待补充",
+      "publicReview": "新收录的AIB毕业生回顾称，课程对零编程、商科背景较友好，重点不是底层算法，而是把AI工具用于营销、用户运营和商业决策等场景；作者将其视为AI与编程入门，并认为内容具有实用性。",
+      "confidence": "官方开课信息已核对；单篇AIB毕业生记录",
       "officialSource": "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS6423.htm",
       "publicSource": null,
       "importantNote": "课程安排与考核可能调整，以本学期 Canvas 为准。",
-      "studentSources": [],
+      "studentSources": [
+        {
+          "title": "🇭🇰CityU AIB 1年硕毕业课程复盘",
+          "author": "杰瑞森",
+          "date": "2026-08-19",
+          "url": "https://www.xiaohongshu.com/explore/6a8520df0000000027023ce7",
+          "summary": "作者以市场营销、零编程背景回顾，认为课程适合作为AI和编程入门，重点是把AI工具与商业思维结合，并用于营销、用户运营和商业决策等场景。",
+          "caveat": "单一毕业生的个人回顾，未说明具体教师、修读学期、代码深度和考核结构；实际体验以本学期教学安排为准。"
+        }
+      ],
       "prerequisites": "Nil",
       "precursors": "IS6400 Business Data Analytics",
       "exclusiveCourse": "Nil",
