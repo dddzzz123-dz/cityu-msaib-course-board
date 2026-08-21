@@ -66,7 +66,18 @@ function sourcePlatform(source) {
 function exportTimetableImage(selectedSections, selectedCredits, term) {
   const canvas = document.createElement("canvas");
   const width = 1800;
-  const height = 1280;
+  const timetableHeight = 1280;
+  const crnEntries = Array.from(
+    new Map(
+      selectedSections
+        .filter((item) => item.credit > 0)
+        .map((item) => [item.code, item]),
+    ).values(),
+  ).sort((a, b) => a.code.localeCompare(b.code));
+  const crnColumnCount = 5;
+  const crnRowCount = Math.max(1, Math.ceil(crnEntries.length / crnColumnCount));
+  const crnPanelHeight = 130 + crnRowCount * 92 + (crnRowCount - 1) * 16;
+  const height = timetableHeight + crnPanelHeight;
   const left = 150;
   const right = 60;
   const gridTop = 300;
@@ -189,6 +200,64 @@ function exportTimetableImage(selectedSections, selectedCredits, term) {
   ctx.fillStyle = "#555555";
   ctx.font = '500 16px "Microsoft YaHei", sans-serif';
   ctx.fillText(`课程时间来自 CityU Master Class Schedule · 数据更新 ${data.meta.updated}`, 60, 1225);
+
+  const crnPanelTop = timetableHeight;
+  const crnPanelLeft = 60;
+  const crnPanelRight = 60;
+  const crnCardGap = 16;
+  const crnCardWidth = (width - crnPanelLeft - crnPanelRight - crnCardGap * (crnColumnCount - 1)) / crnColumnCount;
+  const crnCardHeight = 92;
+
+  ctx.fillStyle = ink;
+  ctx.fillRect(0, crnPanelTop, width, crnPanelHeight);
+  ctx.strokeStyle = "#baf43c";
+  ctx.lineWidth = 3;
+  ctx.setLineDash([12, 10]);
+  ctx.beginPath();
+  ctx.moveTo(0, crnPanelTop + 1.5);
+  ctx.lineTo(width, crnPanelTop + 1.5);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = "#b9ddff";
+  ctx.font = '700 17px "Cascadia Mono", monospace';
+  ctx.fillText("COURSE / SECTION / CRN", crnPanelLeft, crnPanelTop + 43);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = '800 28px "Microsoft YaHei", sans-serif';
+  ctx.fillText("选课信息", crnPanelLeft, crnPanelTop + 78);
+  ctx.fillStyle = "#baf43c";
+  ctx.font = '600 17px "Microsoft YaHei", sans-serif';
+  ctx.textAlign = "right";
+  ctx.fillText("选完课后可裁掉本栏", width - crnPanelRight, crnPanelTop + 67);
+  ctx.textAlign = "left";
+
+  crnEntries.forEach((entry, index) => {
+    const column = index % crnColumnCount;
+    const row = Math.floor(index / crnColumnCount);
+    const x = crnPanelLeft + column * (crnCardWidth + crnCardGap);
+    const y = crnPanelTop + 104 + row * (crnCardHeight + crnCardGap);
+    const accent = colors[CATEGORY_CLASS[entry.category]] || "#ffffff";
+
+    ctx.fillStyle = "#f7f7f4";
+    ctx.fillRect(x, y, crnCardWidth, crnCardHeight);
+    ctx.fillStyle = accent;
+    ctx.fillRect(x, y, 10, crnCardHeight);
+    ctx.strokeStyle = "#f7f7f4";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(x, y, crnCardWidth, crnCardHeight);
+
+    ctx.fillStyle = ink;
+    ctx.font = '800 23px "Cascadia Mono", monospace';
+    ctx.fillText(entry.code, x + 28, y + 34);
+    ctx.font = '700 16px "Cascadia Mono", monospace';
+    ctx.fillStyle = "#555555";
+    ctx.fillText(`SECTION ${entry.section || "—"}`, x + 28, y + 63);
+    ctx.fillStyle = ink;
+    ctx.font = '800 18px "Cascadia Mono", monospace';
+    ctx.textAlign = "right";
+    ctx.fillText(`CRN ${entry.crn || "—"}`, x + crnCardWidth - 22, y + 62);
+    ctx.textAlign = "left";
+  });
 
   return new Promise((resolve) => {
     canvas.toBlob((blob) => {
