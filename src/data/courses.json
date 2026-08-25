@@ -10,7 +10,9 @@
         "fullLabel": "Semester A 2026/27",
         "code": "202609",
         "courseCount": 14,
-        "sectionCount": 47
+        "sectionCount": 47,
+        "availabilityAsOf": "2026-08-25 17:02",
+        "availabilityTimeZone": "香港时间"
       },
       "B": {
         "id": "B",
@@ -18,7 +20,9 @@
         "fullLabel": "Semester B 2026/27",
         "code": "202702",
         "courseCount": 11,
-        "sectionCount": 22
+        "sectionCount": 22,
+        "availabilityAsOf": "2026-08-07 09:48",
+        "availabilityTimeZone": "香港时间"
       }
     },
     "requirements": {

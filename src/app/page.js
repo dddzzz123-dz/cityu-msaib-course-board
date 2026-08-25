@@ -431,6 +431,31 @@ function Icon({ name }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>;
 }
 
+function SectionAvailability({ section, className = "" }) {
+  const available = section.available ?? "—";
+  const capacity = section.capacity ?? "—";
+  const waitlist = section.waitlistAvailable ?? "—";
+  return (
+    <span className={`section-availability ${className}`.trim()}>
+      <span><b>Avail</b>{available}</span>
+      <span><b>Cap</b>{capacity}</span>
+      <span><b>Waitlist Avail</b>{waitlist}</span>
+      <span><b>WEB</b>{section.web ?? "—"}</span>
+    </span>
+  );
+}
+
+function SeatSnapshot({ termMeta, compact = false }) {
+  if (!termMeta?.availabilityAsOf) return null;
+  return (
+    <div className={`seat-snapshot ${compact ? "compact" : ""}`} role="note">
+      <span>名额数据截至</span>
+      <b>{termMeta.availabilityAsOf}</b>
+      <small>{termMeta.availabilityTimeZone}</small>
+    </div>
+  );
+}
+
 function SectionLine({ course, section, chosen, selectedSections, onToggle }) {
   const clashes = conflicts(selectedSections.filter((item) => item.crn !== section.crn), section);
   const registrationLock = section.registrationLock;
@@ -440,6 +465,7 @@ function SectionLine({ course, section, chosen, selectedSections, onToggle }) {
         <span className="section-code">{section.section}</span>
         <span className="section-when">{section.day ? `${DAY_NAMES[section.day]} ${section.time}` : "无固定上课时间"}</span>
         <span className="section-teacher">{section.instructor || "Instructor TBA"}</span>
+        <SectionAvailability section={section} />
         {section.credit === 0 && <span className="micro-tag">0 学分配套课</span>}
         {clashes.length > 0 && !chosen && <span className="clash-tag">时间冲突</span>}
         {registrationLock && <span className="registration-tag"><Icon name="lock" />暂停网选 · 9/1 12:00开放</span>}
@@ -502,7 +528,7 @@ function CourseCard({ course, selectedSections, onToggle, onOpen }) {
   );
 }
 
-function QuickCoursePicker({ courses, selectedSections, onToggleSection, otherTermCodes, otherTerm, registrationNotice }) {
+function QuickCoursePicker({ courses, selectedSections, onToggleSection, otherTermCodes, otherTerm, registrationNotice, termMeta }) {
   const [expanded, setExpanded] = useState([]);
   const groups = ["AI Core", "Business Core", "Elective"];
 
@@ -517,6 +543,7 @@ function QuickCoursePicker({ courses, selectedSections, onToggleSection, otherTe
       <div className="quick-picker-head">
         <div><span>QUICK ADD</span><h3>快速选课</h3></div>
         <p>展开课程，再选择要加入课表的 Section。</p>
+        <SeatSnapshot termMeta={termMeta} compact />
         {registrationNotice && (
           <div className="quick-registration-alert">
             <Icon name="lock" />
@@ -556,6 +583,7 @@ function QuickCoursePicker({ courses, selectedSections, onToggleSection, otherTe
                             <b>{section.section}</b>
                             <span>{section.day ? `${DAY_NAMES[section.day]} ${section.time}` : "无固定时间"}</span>
                             <small>{section.registrationLock ? "暂停网选 · 9/1 12:00开放" : `${section.building || ""} ${section.room || ""}`}</small>
+                            <SectionAvailability section={section} className="quick-section-availability" />
                             <span className="quick-section-action" aria-hidden="true">
                               <Icon name={chosen ? "check" : "plus"} />
                             </span>
@@ -618,7 +646,7 @@ function Timetable({ selectedSections, onRemove }) {
   );
 }
 
-function DetailDrawer({ course, onClose }) {
+function DetailDrawer({ course, onClose, termMeta }) {
   if (!course) return null;
   const facts = [
     ["课程内容", course.content],
@@ -656,7 +684,7 @@ function DetailDrawer({ course, onClose }) {
           ))}
         </section>
         <section>
-          <h3>Section 明细</h3>
+          <div className="detail-section-heading"><h3>Section 明细</h3><SeatSnapshot termMeta={termMeta} /></div>
           <div className="detail-table">
             {course.sections.map((section) => (
               <div className={`detail-section ${section.registrationLock ? "registration-locked" : ""}`} key={section.crn}>
@@ -664,6 +692,7 @@ function DetailDrawer({ course, onClose }) {
                 <span>{section.day ? `${DAY_NAMES[section.day]} ${section.time}` : "无固定时间"}</span>
                 <span>{section.building || "—"} {section.room || ""}</span>
                 <span>{section.instructor || "TBA"}</span>
+                <SectionAvailability section={section} className="detail-section-availability" />
                 {section.registrationLock && <span className="detail-registration-lock"><Icon name="lock" />暂停网选至 9/1 12:00；可继续模拟排课</span>}
                 <small>{section.restrictions}</small>
               </div>
@@ -1011,7 +1040,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <QuickCoursePicker courses={courses} selectedSections={selectedSections} onToggleSection={toggleSection} otherTermCodes={otherTermCodes} otherTerm={otherTerm} registrationNotice={registrationNotice} />
+            <QuickCoursePicker courses={courses} selectedSections={selectedSections} onToggleSection={toggleSection} otherTermCodes={otherTermCodes} otherTerm={otherTerm} registrationNotice={registrationNotice} termMeta={termMeta} />
           </aside>
           <Timetable selectedSections={selectedSections} onRemove={removeSection} />
         </div>
@@ -1080,7 +1109,7 @@ export default function Home() {
       </section>
 
       <footer><div className="brand"><b>MSAIB</b><span>26{activeTerm}</span></div><p>非 CityU 官方网站 · 资料整理页</p></footer>
-      <DetailDrawer course={detail} onClose={() => setDetail(null)} />
+      <DetailDrawer course={detail} onClose={() => setDetail(null)} termMeta={termMeta} />
     </main>
   );
 }
