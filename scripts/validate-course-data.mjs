@@ -72,6 +72,30 @@ for (const term of validTerms) {
   }
 }
 
+for (const [term, notice] of Object.entries(data.meta?.registrationNotices || {})) {
+  if (!validTerms.has(term)) {
+    fail(`registrationNotices: invalid term ${term}`);
+    continue;
+  }
+  if (!notice.title || !notice.message) fail(`${term}: registration notice needs title and message`);
+  if (!notice.effectiveUntil || Number.isNaN(Date.parse(notice.effectiveUntil))) {
+    fail(`${term}: registration notice effectiveUntil must be a valid ISO date-time`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(notice.issuedOn || "")) {
+    fail(`${term}: registration notice issuedOn must use YYYY-MM-DD format`);
+  }
+  if (!Array.isArray(notice.lockedCrns) || notice.lockedCrns.length === 0) {
+    fail(`${term}: registration notice lockedCrns must be a non-empty array`);
+    continue;
+  }
+  const seenLockedCrns = new Set();
+  for (const crn of notice.lockedCrns) {
+    if (seenLockedCrns.has(crn)) fail(`${term}: duplicate locked CRN ${crn}`);
+    seenLockedCrns.add(crn);
+    if (!crnsByTerm[term].has(crn)) fail(`${term}: locked CRN ${crn} does not exist`);
+  }
+}
+
 const requirements = data.meta?.requirements;
 if (!requirements || requirements.totalCredits !== requirements.aiCore?.credits + requirements.businessCore?.credits + requirements.electives?.credits) {
   fail("Programme requirement credits do not add up to totalCredits");

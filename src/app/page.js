@@ -426,20 +426,23 @@ function Icon({ name }) {
     arrow: "M7 17 17 7M7 7h10v10",
     info: "M12 16v-4M12 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
     link: "M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1",
+    lock: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6Z",
   };
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name]} /></svg>;
 }
 
 function SectionLine({ course, section, chosen, selectedSections, onToggle }) {
   const clashes = conflicts(selectedSections.filter((item) => item.crn !== section.crn), section);
+  const registrationLock = section.registrationLock;
   return (
-    <div className={`section-line ${chosen ? "chosen" : ""}`}>
+    <div className={`section-line ${chosen ? "chosen" : ""} ${registrationLock ? "registration-locked" : ""}`}>
       <button className="section-toggle" onClick={() => onToggle(course, section)}>
         <span className="section-code">{section.section}</span>
         <span className="section-when">{section.day ? `${DAY_NAMES[section.day]} ${section.time}` : "无固定上课时间"}</span>
         <span className="section-teacher">{section.instructor || "Instructor TBA"}</span>
         {section.credit === 0 && <span className="micro-tag">0 学分配套课</span>}
         {clashes.length > 0 && !chosen && <span className="clash-tag">时间冲突</span>}
+        {registrationLock && <span className="registration-tag"><Icon name="lock" />暂停网选 · 9/1 12:00开放</span>}
         <span className="round-action">{chosen ? <Icon name="check" /> : <Icon name="plus" />}</span>
       </button>
     </div>
@@ -449,12 +452,14 @@ function SectionLine({ course, section, chosen, selectedSections, onToggle }) {
 function CourseCard({ course, selectedSections, onToggle, onOpen }) {
   const selected = course.sections.filter((section) => selectedSections.some((item) => item.crn === section.crn));
   const reviewSourceCount = course.studentSources?.length || 0;
+  const lockedSectionCount = course.sections.filter((section) => section.registrationLock).length;
   return (
     <article className={`course-card ${CATEGORY_CLASS[course.category]}`}>
       <div className="course-topline">
         <span className="course-code">{course.code}</span>
         <span className="course-category">{CATEGORY_LABEL[course.category]}</span>
         {course.category === "AI Core" && <span className="core-mark">本学期核心课</span>}
+        {lockedSectionCount > 0 && <span className="registration-summary">{lockedSectionCount}/{course.sections.length} Sections 暂停网选</span>}
       </div>
       <button className="course-heading" onClick={() => onOpen(course)}>
         <h3>{course.title}</h3>
@@ -497,7 +502,7 @@ function CourseCard({ course, selectedSections, onToggle, onOpen }) {
   );
 }
 
-function QuickCoursePicker({ courses, selectedSections, onToggleSection, otherTermCodes, otherTerm }) {
+function QuickCoursePicker({ courses, selectedSections, onToggleSection, otherTermCodes, otherTerm, registrationNotice }) {
   const [expanded, setExpanded] = useState([]);
   const groups = ["AI Core", "Business Core", "Elective"];
 
@@ -512,6 +517,12 @@ function QuickCoursePicker({ courses, selectedSections, onToggleSection, otherTe
       <div className="quick-picker-head">
         <div><span>QUICK ADD</span><h3>快速选课</h3></div>
         <p>展开课程，再选择要加入课表的 Section。</p>
+        {registrationNotice && (
+          <div className="quick-registration-alert">
+            <Icon name="lock" />
+            <span><b>9/1 12:00前临时限制</b>{registrationNotice.lockedCrns.length} 个 Section 已标注；仍可加入模拟课表。</span>
+          </div>
+        )}
       </div>
       <div className="quick-picker-scroll">
         {groups.map((group) => (
@@ -541,10 +552,10 @@ function QuickCoursePicker({ courses, selectedSections, onToggleSection, otherTe
                       {course.sections.map((section) => {
                         const chosen = selectedSections.some((item) => item.crn === section.crn);
                         return (
-                          <button className={chosen ? "chosen" : ""} onClick={() => onToggleSection(course, section)} key={section.crn}>
+                          <button className={`${chosen ? "chosen" : ""} ${section.registrationLock ? "registration-locked" : ""}`} onClick={() => onToggleSection(course, section)} key={section.crn}>
                             <b>{section.section}</b>
                             <span>{section.day ? `${DAY_NAMES[section.day]} ${section.time}` : "无固定时间"}</span>
-                            <small>{section.building || ""} {section.room || ""}</small>
+                            <small>{section.registrationLock ? "暂停网选 · 9/1 12:00开放" : `${section.building || ""} ${section.room || ""}`}</small>
                             <span className="quick-section-action" aria-hidden="true">
                               <Icon name={chosen ? "check" : "plus"} />
                             </span>
@@ -648,11 +659,12 @@ function DetailDrawer({ course, onClose }) {
           <h3>Section 明细</h3>
           <div className="detail-table">
             {course.sections.map((section) => (
-              <div className="detail-section" key={section.crn}>
+              <div className={`detail-section ${section.registrationLock ? "registration-locked" : ""}`} key={section.crn}>
                 <b>{section.section}</b><span>CRN {section.crn}</span>
                 <span>{section.day ? `${DAY_NAMES[section.day]} ${section.time}` : "无固定时间"}</span>
                 <span>{section.building || "—"} {section.room || ""}</span>
                 <span>{section.instructor || "TBA"}</span>
+                {section.registrationLock && <span className="detail-registration-lock"><Icon name="lock" />暂停网选至 9/1 12:00；可继续模拟排课</span>}
                 <small>{section.restrictions}</small>
               </div>
             ))}
@@ -754,9 +766,29 @@ function resolveTermSelections(selectionMap, term) {
   }).filter(Boolean);
 }
 
-function termCourse(course, term) {
+function termCourse(course, term, registrationNotice) {
   const offering = course.offerings?.[term];
-  return offering ? { ...course, ...offering, sections: offering.sections } : null;
+  if (!offering) return null;
+  const lockedCrns = new Set(registrationNotice?.lockedCrns || []);
+  return {
+    ...course,
+    ...offering,
+    sections: offering.sections.map((section) => ({
+      ...section,
+      registrationLock: lockedCrns.has(section.crn) ? registrationNotice : null,
+    })),
+  };
+}
+
+function RegistrationNotice({ notice }) {
+  if (!notice) return null;
+  return (
+    <div className="registration-notice" role="note">
+      <div className="registration-notice-mark"><Icon name="lock" /><span>REGISTRATION NOTICE</span></div>
+      <div><b>{notice.title}</b><p>{notice.message}</p></div>
+      <strong>恢复时间<span>{notice.effectiveUntilLabel}</span></strong>
+    </div>
+  );
 }
 
 export default function Home() {
@@ -769,6 +801,7 @@ export default function Home() {
   const [hydrated, setHydrated] = useState(false);
   const [exported, setExported] = useState(false);
   const [yearExported, setYearExported] = useState(false);
+  const [currentTime, setCurrentTime] = useState(null);
 
   useEffect(() => {
     try {
@@ -787,6 +820,7 @@ export default function Home() {
     } catch {
       setSelectedByTerm(DEFAULT_SELECTIONS);
     }
+    setCurrentTime(Date.now());
     setHydrated(true);
   }, []);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -797,7 +831,15 @@ export default function Home() {
 
   const termMeta = data.meta.terms[activeTerm];
   const otherTerm = activeTerm === "A" ? "B" : "A";
-  const courses = useMemo(() => data.courses.map((course) => termCourse(course, activeTerm)).filter(Boolean), [activeTerm]);
+  const configuredRegistrationNotice = data.meta.registrationNotices?.[activeTerm];
+  const registrationNotice = configuredRegistrationNotice
+    && (currentTime === null || currentTime < Date.parse(configuredRegistrationNotice.effectiveUntil))
+    ? configuredRegistrationNotice
+    : null;
+  const courses = useMemo(
+    () => data.courses.map((course) => termCourse(course, activeTerm, registrationNotice)).filter(Boolean),
+    [activeTerm, registrationNotice],
+  );
   const selectedByResolvedTerm = useMemo(() => ({
     A: resolveTermSelections(selectedByTerm, "A"),
     B: resolveTermSelections(selectedByTerm, "B"),
@@ -952,6 +994,7 @@ export default function Home() {
           <div className={overlapCount ? "warning" : ""}><b>{overlapCount}</b><span>时间冲突</span></div>
           <p>{freeWeekdays >= 4 ? "当前周一至周五至少有 4 个完整无课日。" : "空闲天数只按整天无课计算。"}</p>
         </div>
+        <RegistrationNotice notice={registrationNotice} />
         <div className="planner-workspace">
           <aside className="planner-sidebar">
             <div className="planner-progress" id="year-progress">
@@ -968,7 +1011,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <QuickCoursePicker courses={courses} selectedSections={selectedSections} onToggleSection={toggleSection} otherTermCodes={otherTermCodes} otherTerm={otherTerm} />
+            <QuickCoursePicker courses={courses} selectedSections={selectedSections} onToggleSection={toggleSection} otherTermCodes={otherTermCodes} otherTerm={otherTerm} registrationNotice={registrationNotice} />
           </aside>
           <Timetable selectedSections={selectedSections} onRemove={removeSection} />
         </div>
