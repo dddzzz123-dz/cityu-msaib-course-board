@@ -2,7 +2,7 @@
   "meta": {
     "programme": "MSc Artificial Intelligence in Business",
     "academicYear": "2026/27",
-    "updated": "2026-08-25",
+    "updated": "2026-08-27",
     "terms": {
       "A": {
         "id": "A",
@@ -10,8 +10,8 @@
         "fullLabel": "Semester A 2026/27",
         "code": "202609",
         "courseCount": 14,
-        "sectionCount": 47,
-        "availabilityAsOf": "2026-08-25 17:02",
+        "sectionCount": 48,
+        "availabilityAsOf": "2026-08-27 13:54",
         "availabilityTimeZone": "香港时间"
       },
       "B": {
@@ -21,7 +21,7 @@
         "code": "202702",
         "courseCount": 11,
         "sectionCount": 22,
-        "availabilityAsOf": "2026-08-07 09:48",
+        "availabilityAsOf": "2026-08-27 13:59",
         "availabilityTimeZone": "香港时间"
       }
     },
@@ -183,7 +183,6 @@
               "restrictions": "only for Programme: MSAIB, MSCBDA2"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSCBDA2",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -223,7 +222,7 @@
               "available": 1,
               "capacity": 100,
               "waitlistAvailable": "N",
-              "meetingDate": "31/08/2026 - 28/11/2026",
+              "meetingDate": "31/08/2026 - 05/12/2026",
               "day": "S",
               "time": "09:00 - 11:50",
               "building": "LI",
@@ -244,7 +243,7 @@
               "available": "Full",
               "capacity": 90,
               "waitlistAvailable": "N",
-              "meetingDate": "31/08/2026 - 28/11/2026",
+              "meetingDate": "31/08/2026 - 05/12/2026",
               "day": "S",
               "time": "12:00 - 14:50",
               "building": "LI",
@@ -256,7 +255,6 @@
               "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         },
         "B": {
@@ -277,11 +275,11 @@
               "time": "09:00 - 11:50",
               "building": "MMW",
               "room": "2450",
-              "location": "MMW 2450",
-              "instructor": "WANG Chong Alex",
+              "instructor": "YU Miao",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:48 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI"
             },
             {
               "crn": "13512",
@@ -298,14 +296,13 @@
               "time": "12:00 - 14:50",
               "building": "LI",
               "room": "3505",
-              "location": "LI 3505",
-              "instructor": "WANG Chong Alex",
+              "instructor": "YU Miao",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:48 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -359,7 +356,7 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": "Full",
+              "available": 22,
               "capacity": 100,
               "waitlistAvailable": 20,
               "meetingDate": "31/08/2026 - 28/11/2026",
@@ -374,7 +371,6 @@
               "restrictions": "only for Programme: MSAIB"
             }
           ],
-          "restrictions": "only for Programme: MSAIB",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -436,9 +432,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 21,
+              "available": "Full",
               "capacity": 140,
-              "waitlistAvailable": 28,
+              "waitlistAvailable": 21,
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "R",
               "time": "19:00 - 21:50",
@@ -451,7 +447,6 @@
               "restrictions": "only for Programme: MSAIB"
             }
           ],
-          "restrictions": "only for Programme: MSAIB",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -499,7 +494,7 @@
               "level": "P",
               "available": "Full",
               "capacity": 25,
-              "waitlistAvailable": 5,
+              "waitlistAvailable": "Full",
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "M",
               "time": "09:00 - 11:50",
@@ -520,7 +515,7 @@
               "level": "P",
               "available": "Full",
               "capacity": 24,
-              "waitlistAvailable": 5,
+              "waitlistAvailable": "Full",
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "W",
               "time": "12:00 - 14:50",
@@ -541,7 +536,7 @@
               "level": "P",
               "available": "Full",
               "capacity": 28,
-              "waitlistAvailable": 6,
+              "waitlistAvailable": "Full",
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "R",
               "time": "15:00 - 17:50",
@@ -562,7 +557,7 @@
               "level": "P",
               "available": "Full",
               "capacity": 23,
-              "waitlistAvailable": 5,
+              "waitlistAvailable": "Full",
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "F",
               "time": "12:00 - 14:50",
@@ -575,7 +570,6 @@
               "restrictions": "only for Programme: MSAIB"
             }
           ],
-          "restrictions": "only for Programme: MSAIB",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -663,9 +657,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 49,
+              "available": "Full",
               "capacity": 49,
-              "waitlistAvailable": 10,
+              "waitlistAvailable": "Full",
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "S",
               "time": "13:00 - 15:50",
@@ -684,9 +678,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 140,
+              "available": "Full",
               "capacity": 140,
-              "waitlistAvailable": 28,
+              "waitlistAvailable": 1,
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "S",
               "time": "17:00 - 19:50",
@@ -699,7 +693,6 @@
               "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -778,9 +771,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 67,
+              "available": "Full",
               "capacity": 67,
-              "waitlistAvailable": 14,
+              "waitlistAvailable": 4,
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "T",
               "time": "19:00 - 20:50",
@@ -799,7 +792,7 @@
               "campus": "Main Campus",
               "web": "N",
               "level": "P",
-              "available": "Full",
+              "available": 1,
               "capacity": 75,
               "waitlistAvailable": "N",
               "meetingDate": "31/08/2026 - 28/11/2026",
@@ -883,9 +876,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 67,
+              "available": "Full",
               "capacity": 67,
-              "waitlistAvailable": 14,
+              "waitlistAvailable": 4,
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "T",
               "time": "21:00 - 21:50",
@@ -898,7 +891,6 @@
               "restrictions": "only for Programme: MSAIB, MSBISB"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -973,9 +965,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 5,
+              "available": "Full",
               "capacity": 5,
-              "waitlistAvailable": 1,
+              "waitlistAvailable": "Full",
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "R",
               "time": "19:00 - 21:50",
@@ -986,9 +978,29 @@
               "prerequisites": "Nil",
               "exclusiveCourse": "Nil",
               "restrictions": "only for Programme: MSAIB, MSBISB, MSDTTI"
+            },
+            {
+              "crn": "15968",
+              "section": "S63",
+              "credit": 3,
+              "campus": "Main Campus",
+              "web": "Y",
+              "level": "P",
+              "available": "Full",
+              "capacity": 150,
+              "waitlistAvailable": "N",
+              "meetingDate": "31/08/2026 - 28/11/2026",
+              "day": "R",
+              "time": "09:00 - 11:50",
+              "building": "LI",
+              "room": "1503",
+              "instructor": "LIU Zhaobin",
+              "medium": "English",
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         },
         "B": {
@@ -1009,11 +1021,11 @@
               "time": "09:00 - 11:50",
               "building": "LI",
               "room": "3505",
-              "location": "LI 3505",
               "instructor": "LIU Zhaobin",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:48 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             },
             {
               "crn": "10747",
@@ -1030,14 +1042,13 @@
               "time": "19:00 - 21:50",
               "building": "LAU",
               "room": "LT-501",
-              "location": "LAU LT-501",
               "instructor": "MA Jian",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:48 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -1141,9 +1152,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 16,
+              "available": "Full",
               "capacity": 16,
-              "waitlistAvailable": 4,
+              "waitlistAvailable": 3,
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "W",
               "time": "12:00 - 14:50",
@@ -1162,7 +1173,7 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 81,
+              "available": 34,
               "capacity": 83,
               "waitlistAvailable": 17,
               "meetingDate": "31/08/2026 - 28/11/2026",
@@ -1177,7 +1188,6 @@
               "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         },
         "B": {
@@ -1198,11 +1208,11 @@
               "time": "12:00 - 14:50",
               "building": "LI",
               "room": "G600",
-              "location": "LI G600",
               "instructor": "BANDYOPADHYAY R.",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:48 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "FB5223 FB5223A FB5223B FB5223C",
+              "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI"
             },
             {
               "crn": "10622",
@@ -1219,14 +1229,13 @@
               "time": "19:00 - 21:50",
               "building": "LI",
               "room": "G600",
-              "location": "LI G600",
               "instructor": "BANDYOPADHYAY R.",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:48 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "FB5223 FB5223A FB5223B FB5223C",
+              "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -1280,7 +1289,7 @@
               "campus": "Main Campus",
               "web": "N",
               "level": "P",
-              "available": 1,
+              "available": 2,
               "capacity": 170,
               "waitlistAvailable": "N",
               "meetingDate": "31/08/2026 - 28/11/2026",
@@ -1322,9 +1331,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 16,
+              "available": "Full",
               "capacity": 16,
-              "waitlistAvailable": 4,
+              "waitlistAvailable": "Full",
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "W",
               "time": "15:00 - 17:50",
@@ -1364,7 +1373,7 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 165,
+              "available": 101,
               "capacity": 165,
               "waitlistAvailable": 33,
               "meetingDate": "31/08/2026 - 28/11/2026",
@@ -1379,7 +1388,6 @@
               "restrictions": "only for Programme: MSAIB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -1446,9 +1454,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 131,
+              "available": "Full",
               "capacity": 131,
-              "waitlistAvailable": 16,
+              "waitlistAvailable": 10,
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "W",
               "time": "15:00 - 17:50",
@@ -1488,7 +1496,7 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 134,
+              "available": 53,
               "capacity": 134,
               "waitlistAvailable": 38,
               "meetingDate": "31/08/2026 - 28/11/2026",
@@ -1503,7 +1511,6 @@
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -1620,9 +1627,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 36,
+              "available": "Full",
               "capacity": 36,
-              "waitlistAvailable": 8,
+              "waitlistAvailable": "Full",
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "W",
               "time": "19:00 - 21:50",
@@ -1641,9 +1648,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 120,
+              "available": "Full",
               "capacity": 120,
-              "waitlistAvailable": 24,
+              "waitlistAvailable": "Full",
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "F",
               "time": "19:00 - 21:50",
@@ -1662,9 +1669,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 25,
+              "available": "Full",
               "capacity": 25,
-              "waitlistAvailable": 5,
+              "waitlistAvailable": 1,
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "F",
               "time": "19:00 - 21:50",
@@ -1677,7 +1684,6 @@
               "restrictions": "only for Programme: MSAIB, MSBISA, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -1752,9 +1758,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 140,
+              "available": "Full",
               "capacity": 140,
-              "waitlistAvailable": 28,
+              "waitlistAvailable": 5,
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "W",
               "time": "12:00 - 14:50",
@@ -1794,9 +1800,9 @@
               "campus": "Main Campus",
               "web": "Y",
               "level": "P",
-              "available": 105,
+              "available": "Full",
               "capacity": 105,
-              "waitlistAvailable": 21,
+              "waitlistAvailable": 4,
               "meetingDate": "31/08/2026 - 28/11/2026",
               "day": "W",
               "time": "19:00 - 21:50",
@@ -1809,7 +1815,6 @@
               "restrictions": "only for Programme: MSAIB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -1859,18 +1864,17 @@
               "capacity": 20,
               "waitlistAvailable": "N",
               "meetingDate": "31/08/2026 - 28/11/2026",
-              "day": "",
-              "time": "",
+              "day": null,
+              "time": null,
               "building": "",
               "room": "",
               "instructor": "DAVISON Robert M",
               "medium": "English",
               "prerequisites": "Nil",
-              "exclusiveCourse": "Nil",
+              "exclusiveCourse": "IS6911 IS6914 IS6915",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         },
         "B": {
@@ -1891,14 +1895,13 @@
               "time": null,
               "building": "",
               "room": "",
-              "location": "",
               "instructor": "DAVISON Robert M",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "IS6911 IS6914 IS6915",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -1952,11 +1955,11 @@
               "time": "09:00 - 11:50",
               "building": "LI",
               "room": "1507",
-              "location": "LI 1507",
               "instructor": "TBA IS001",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "IS6400",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             },
             {
               "crn": "15097",
@@ -1973,11 +1976,11 @@
               "time": "15:00 - 17:50",
               "building": "LI",
               "room": "1507",
-              "location": "LI 1507",
               "instructor": "TBA IS001",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "IS6400",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             },
             {
               "crn": "13421",
@@ -1994,14 +1997,13 @@
               "time": "19:00 - 21:50",
               "building": "LI",
               "room": "3505",
-              "location": "LI 3505",
               "instructor": "LIU Junming",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "IS6400",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -2055,11 +2057,11 @@
               "time": "13:00 - 15:50",
               "building": "LI",
               "room": "6603",
-              "location": "LI 6603",
               "instructor": "LAU Man Kit",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             },
             {
               "crn": "15100",
@@ -2076,11 +2078,11 @@
               "time": "12:00 - 14:50",
               "building": "LI",
               "room": "1610",
-              "location": "LI 1610",
               "instructor": "LAU Man Kit",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             },
             {
               "crn": "15101",
@@ -2097,14 +2099,13 @@
               "time": "15:00 - 17:50",
               "building": "LI",
               "room": "1610",
-              "location": "LI 1610",
               "instructor": "LAU Man Kit",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -2158,11 +2159,11 @@
               "time": "09:00 - 11:50",
               "building": "LI",
               "room": "2505",
-              "location": "LI 2505",
               "instructor": "SIA Choon Ling",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSDTTI"
             },
             {
               "crn": "10624",
@@ -2179,14 +2180,13 @@
               "time": "19:00 - 21:50",
               "building": "LAU",
               "room": "LT-501",
-              "location": "LAU LT-501",
               "instructor": "SIA Choon Ling",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -2248,11 +2248,11 @@
               "time": "15:00 - 17:50",
               "building": "LI",
               "room": "3508",
-              "location": "LI 3508",
               "instructor": "LAU Yiu Keung R.",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI"
             },
             {
               "crn": "12177",
@@ -2269,14 +2269,13 @@
               "time": "19:00 - 21:50",
               "building": "YEUNG",
               "room": "LT-5",
-              "location": "YEUNG LT-5",
               "instructor": "LAU Yiu Keung R.",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI"
             }
           ],
-          "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -2321,14 +2320,13 @@
               "time": "19:00 - 21:50",
               "building": "",
               "room": "LI 2610 / LI 4412",
-              "location": "LI 2610 / LI 4412",
               "instructor": "KWAN Andy",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "Nil",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB"
             }
           ],
-          "restrictions": "only for Programme: MSAIB",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -2373,14 +2371,13 @@
               "time": "19:00 - 21:50",
               "building": "LI",
               "room": "1614",
-              "location": "LI 1614",
               "instructor": "XU Zibin",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "MKT5610 and MKT5612",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB"
             }
           ],
-          "restrictions": "only for Programme: MSAIB",
           "source": "AIMS Master Class Schedule"
         }
       }
@@ -2425,11 +2422,11 @@
               "time": "15:00 - 17:50",
               "building": "LI",
               "room": "G600",
-              "location": "LI G600",
               "instructor": "DOU Baojun",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "MS5218",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB"
             },
             {
               "crn": "14027",
@@ -2446,11 +2443,11 @@
               "time": "12:00 - 14:50",
               "building": "YEUNG",
               "room": "G7510",
-              "location": "YEUNG G7510",
               "instructor": "DOU Baojun",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "MS5218",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB"
             },
             {
               "crn": "14024",
@@ -2467,14 +2464,13 @@
               "time": "19:00 - 21:50",
               "building": "YEUNG",
               "room": "G7510",
-              "location": "YEUNG G7510",
               "instructor": "DOU Baojun",
               "medium": "English",
-              "restrictions": "only for Programme: MSAIB",
-              "asOf": "August 07, 2026 09:49 AM"
+              "prerequisites": "MS5218",
+              "exclusiveCourse": "Nil",
+              "restrictions": "only for Programme: MSAIB"
             }
           ],
-          "restrictions": "only for Programme: MSAIB",
           "source": "AIMS Master Class Schedule"
         }
       }
