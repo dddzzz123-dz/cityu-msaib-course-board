@@ -4,7 +4,12 @@ const currentPath = new URL("../src/data/courses.json", import.meta.url);
 const semBPath = new URL("../../data/cityu_msaib_sem_b_parsed.json", import.meta.url);
 const current = JSON.parse(await fs.readFile(currentPath, "utf8"));
 const semBRows = JSON.parse(await fs.readFile(semBPath, "utf8"));
-const buildDate = new Date().toISOString().slice(0, 10);
+const buildDate = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Hong_Kong",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
 
 const OFFICIAL_SOURCES = {
   IS5113: "https://www.cityu.edu.hk/catalogue/pg/202627/course/IS5113.htm",
@@ -213,6 +218,13 @@ function groupSections(rows) {
 }
 
 const semBEligible = semBRows.filter((row) => /\bMSAIB\b/i.test(row["Restrictions / Notes"] || ""));
+const normalizeAsOf = (value) => {
+  const match = String(value || "").replace(/\s+/g, " ").match(/^([A-Za-z]+) (\d{1,2}), (\d{4}) (\d{2}:\d{2})/);
+  if (!match) return String(value || "");
+  const months = { January: "01", February: "02", March: "03", April: "04", May: "05", June: "06", July: "07", August: "08", September: "09", October: "10", November: "11", December: "12" };
+  return `${match[3]}-${months[match[1]]}-${match[2].padStart(2, "0")} ${match[4]}`;
+};
+const semBAvailabilityAsOf = normalizeAsOf(semBEligible[0]?.["As Of"]);
 const semBByCode = new Map();
 for (const row of semBEligible) {
   const code = row["Course Code"];
@@ -291,8 +303,16 @@ const payload = {
     academicYear: "2026/27",
     updated: buildDate,
     terms: {
-      A: { id: "A", label: "Semester A", fullLabel: "Semester A 2026/27", code: "202609", ...termStats("A") },
-      B: { id: "B", label: "Semester B", fullLabel: "Semester B 2026/27", code: "202702", ...termStats("B") },
+      A: {
+        id: "A", label: "Semester A", fullLabel: "Semester A 2026/27", code: "202609", ...termStats("A"),
+        availabilityAsOf: current.meta.terms?.A?.availabilityAsOf || "",
+        availabilityTimeZone: "香港时间",
+      },
+      B: {
+        id: "B", label: "Semester B", fullLabel: "Semester B 2026/27", code: "202702", ...termStats("B"),
+        availabilityAsOf: semBAvailabilityAsOf,
+        availabilityTimeZone: "香港时间",
+      },
     },
     requirements: {
       totalCredits: 30,
@@ -301,9 +321,7 @@ const payload = {
       electives: { credits: 12 },
     },
     defaultSelections: { A: ["14029", "15313"], B: ["13421"] },
-    unavailable: {
-      B: [{ code: "EF5560", reason: "AIMS 有开课记录，但本学期公布的 Section 均未标注 MSAIB。" }],
-    },
+    unavailable: {},
     inspiration: current.meta.inspiration || [],
   },
   courses,

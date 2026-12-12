@@ -821,7 +821,7 @@ function RegistrationNotice({ notice }) {
 }
 
 export default function Home() {
-  const [activeTerm, setActiveTerm] = useState("A");
+  const [activeTerm, setActiveTerm] = useState("B");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("AI Core");
   const [day, setDay] = useState("All");
