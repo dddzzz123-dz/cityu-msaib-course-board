@@ -44,6 +44,21 @@ svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width:
 .topbar nav { display: flex; gap: 26px; margin-left: auto; font-size: 13px; }
 .topbar nav a { border-bottom: 2px solid transparent; padding: 6px 0; }
 .topbar nav a:hover { border-color: var(--blue); color: var(--blue); }
+.github-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  box-shadow: 3px 3px 0 var(--blue);
+  font: 750 11px "Cascadia Mono", monospace;
+  white-space: nowrap;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.github-star span { color: var(--blue); font-size: 13px; line-height: 1; }
+.github-star:hover { transform: translate(2px,2px); background: var(--green); box-shadow: 1px 1px 0 var(--blue); }
+.github-star:hover span { color: var(--ink); }
 .update-chip { padding: 7px 10px; border: 1px solid var(--line); font: 11px "Cascadia Mono", monospace; color: var(--muted); }
 
 .intro {
@@ -401,9 +416,10 @@ footer p { margin: 0; color: var(--muted); font-size: 11px; }
 }
 
 @media (max-width: 720px) {
-  .topbar { height: 58px; padding: 0 15px; }
+  .topbar { width: 100vw; max-width: 100vw; height: 58px; gap: 10px; padding: 0 15px; }
   .topbar nav { display: none; }
-  .update-chip { margin-left: auto; font-size: 9px; }
+  .github-star { margin-left: auto; padding: 7px 8px; font-size: 9px; box-shadow: 2px 2px 0 var(--blue); }
+  .update-chip { display: none; }
   .intro { min-height: auto; }
   .intro-title { padding: 58px 20px 46px; }
   .intro h1 { font-size: 50px; }

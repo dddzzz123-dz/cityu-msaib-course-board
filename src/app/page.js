@@ -972,7 +972,14 @@ export default function Home() {
       <header className="topbar">
         <a className="brand" href="#top"><b>MSAIB</b><span>26{activeTerm}</span></a>
         <nav><a href="#planner">课表</a><a href="#year-progress">全年</a><a href="#courses">课程</a><a href="#feedback">评价</a><a href="#sources">资料来源</a></nav>
-        <span className="update-chip">更新 {data.meta.updated}</span>
+        <a
+          className="github-star"
+          href="https://github.com/dddzzz123-dz/cityu-msaib-course-board"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="前往 GitHub 仓库，欢迎 Star"
+        ><span aria-hidden="true">★</span>欢迎 Star</a>
+        <span className="update-chip"><span className="update-label">更新 </span>{data.meta.updated}</span>
       </header>
 
       <section className="intro" id="top">
