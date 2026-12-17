@@ -2,7 +2,7 @@
   "meta": {
     "programme": "MSc Artificial Intelligence in Business",
     "academicYear": "2026/27",
-    "updated": "2026-12-12",
+    "updated": "2026-12-18",
     "terms": {
       "A": {
         "id": "A",
@@ -21,7 +21,7 @@
         "code": "202702",
         "courseCount": 12,
         "sectionCount": 23,
-        "availabilityAsOf": "2026-12-12 21:22",
+        "availabilityAsOf": "2026-12-18 03:17",
         "availabilityTimeZone": "香港时间"
       }
     },
@@ -238,7 +238,7 @@
               "instructor": "YU Miao",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "13512",
@@ -259,7 +259,7 @@
               "instructor": "CHOW Andy",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB, MSBISA, MSCBDA2, MSDTTI",
@@ -433,7 +433,7 @@
               "instructor": "HE Jingyu",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB",
-              "asOf": "December 12, 2026 21:24 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB",
@@ -1019,7 +1019,7 @@
               "instructor": "LIU Zhaobin",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "10747",
@@ -1040,7 +1040,7 @@
               "instructor": "MA Jian",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
@@ -1208,7 +1208,7 @@
               "instructor": "BANDYOPADHYAY R.",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "10622",
@@ -1229,7 +1229,7 @@
               "instructor": "BANDYOPADHYAY R.",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
@@ -1901,7 +1901,7 @@
               "instructor": "DAVISON Robert M",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
@@ -1962,7 +1962,7 @@
               "instructor": "CHAI Yidong, CAO Rui",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "15097",
@@ -1983,7 +1983,7 @@
               "instructor": "CHAI Yidong, CAO Rui",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "13421",
@@ -2004,7 +2004,7 @@
               "instructor": "CHAI Yidong, CAO Rui",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
@@ -2065,7 +2065,7 @@
               "instructor": "LAU Man Kit",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "15100",
@@ -2086,7 +2086,7 @@
               "instructor": "LAU Man Kit",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "15101",
@@ -2107,7 +2107,7 @@
               "instructor": "LAU Man Kit",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSCBDA2, MSDTTI",
@@ -2168,7 +2168,7 @@
               "instructor": "SIA Choon Ling",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "10624",
@@ -2189,7 +2189,7 @@
               "instructor": "SIA Choon Ling",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB, MSBISA, MSBISB, MSDTTI",
@@ -2258,7 +2258,7 @@
               "instructor": "LAU Yiu Keung R.",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "12177",
@@ -2279,7 +2279,7 @@
               "instructor": "LAU Yiu Keung R.",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB, MSBISB, MSCBDA2, MSDTTI",
@@ -2331,7 +2331,7 @@
               "instructor": "KWAN Andy",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB",
@@ -2383,7 +2383,7 @@
               "instructor": "XU Zibin",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB",
@@ -2435,7 +2435,7 @@
               "instructor": "DOU Baojun",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "14027",
@@ -2456,7 +2456,7 @@
               "instructor": "DOU Baojun",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             },
             {
               "crn": "14024",
@@ -2477,7 +2477,7 @@
               "instructor": "DOU Baojun",
               "medium": "English",
               "restrictions": "only for Programme: MSAIB",
-              "asOf": "December 12, 2026 21:22 PM"
+              "asOf": "December 18, 2026 03:17 AM"
             }
           ],
           "restrictions": "only for Programme: MSAIB",
